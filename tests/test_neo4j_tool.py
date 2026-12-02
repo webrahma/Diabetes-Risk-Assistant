@@ -1,0 +1,91 @@
+from unittest.mock import MagicMock
+
+import pytest
+
+from graph import graph_tool
+
+
+def fake_driver(exists=None, rows=None, exc=None):
+    """Driver whose session.run().data() returns `exists` first, then `rows`."""
+    session = MagicMock()
+    if exc:
+        session.run.side_effect = exc
+    else:
+        session.run.side_effect = [
+            MagicMock(data=lambda: exists if exists is not None else [{"name": "Obesity", "label": "RiskFactor"}]),
+            MagicMock(data=lambda: rows or []),
+        ]
+    driver = MagicMock()
+    driver.session.return_value.__enter__.return_value = session
+    return driver, session
+
+
+@pytest.fixture
+def patch_driver(monkeypatch):
+    def _patch(**kw):
+        driver, session = fake_driver(**kw)
+        monkeypatch.setattr(graph_tool, "_get_driver", lambda: driver)
+        return session
+    return _patch
+
+
+def test_success(patch_driver):
+    session = patch_driver(rows=[{"name": "Type 2 Diabetes", "label": "Condition"}])
+    res = graph_tool.query_graph("  OBESITY ", "complications")
+    assert res["status"] == "success"
+    assert res["data"]["count"] == 1 and res["data"]["entity"] == "Obesity"
+    # input is passed as a parameter, normalised, never interpolated
+    assert session.run.call_args_list[1].args[1] == {"name": "obesity"}
+
+
+def test_injection_is_only_a_parameter(patch_driver):
+    session = patch_driver()
+    evil = "x' }) DETACH DELETE n //"
+    graph_tool.query_graph(evil)
+    for call in session.run.call_args_list:
+        assert "DELETE" not in call.args[0]
+    assert session.run.call_args_list[0].args[1]["name"] == evil.lower()
+
+
+def test_entity_not_found(patch_driver):
+    patch_driver(exists=[])
+    res = graph_tool.query_graph("Nonexistent")
+    assert res["status"] == "error" and "not found" in res["error"]
+
+
+def test_empty_results_is_success(patch_driver):
+    patch_driver(rows=[])
+    res = graph_tool.query_graph("Obesity", "symptoms")
+    assert res["status"] == "success" and res["data"]["results"] == []
+
+
+@pytest.mark.parametrize("entity", ["", "   ", None, 5, "a" * 101])
+def test_invalid_entity(entity):
+    assert graph_tool.query_graph(entity)["status"] == "error"
+
+
+@pytest.mark.parametrize("qt", ["DROP", "", None, "risk_factors; MATCH (n) DELETE n"])
+def test_invalid_query_type(qt):
+    assert graph_tool.query_graph("Obesity", qt)["status"] == "error"
+
+
+def test_connection_failure(patch_driver):
+    patch_driver(exc=RuntimeError("connection refused"))
+    res = graph_tool.query_graph("Obesity")
+    assert res["status"] == "error" and "unavailable" in res["error"]
+
+
+def test_driver_creation_failure(monkeypatch):
+    def boom():
+        raise ConnectionError("no route")
+    monkeypatch.setattr(graph_tool, "_get_driver", boom)
+    assert graph_tool.query_graph("Obesity")["status"] == "error"
+
+
+def test_seed_is_consistent():
+    import json
+    from pathlib import Path
+    d = json.loads((Path(__file__).parent.parent / "data" / "graph_seed.json").read_text(encoding="utf-8"))
+    names = [n["name"] for n in d["nodes"]]
+    assert len(names) == len(set(names))
+    assert all(r["from"] in names and r["to"] in names for r in d["relationships"])
