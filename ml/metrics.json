@@ -1,0 +1,27 @@
+{
+  "best_model": "HistGradientBoosting",
+  "cv_roc_auc": {
+    "LogisticRegression": 0.9624679529219069,
+    "RandomForest": 0.9736600322145209,
+    "HistGradientBoosting": 0.9792936718545304
+  },
+  "threshold": 0.45000000000000023,
+  "accuracy": 0.9716009570373453,
+  "precision": 0.9667207792207793,
+  "recall": 0.7022405660377359,
+  "f1": 0.8135245901639344,
+  "roc_auc": 0.9775756721630843,
+  "brier_score": 0.02339551710304766,
+  "confusion_matrix": [
+    [
+      17489,
+      41
+    ],
+    [
+      505,
+      1191
+    ]
+  ],
+  "train_rows": 76902,
+  "test_rows": 19226
+}
