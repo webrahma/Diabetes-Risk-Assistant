@@ -3,13 +3,15 @@ from datetime import datetime, timezone
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from langchain_core.messages import HumanMessage
 from pydantic import BaseModel, Field
 
-from agent.config import LOGS_FILE, OLLAMA_BASE_URL, OLLAMA_MODEL
+from agent.config import BASE_DIR, LOGS_FILE, OLLAMA_BASE_URL, OLLAMA_MODEL
 from agent.workflow import agent_app
 
-app = FastAPI(title="Diabetes Risk Assessment Assistant")
+app = FastAPI(title="DiabetesCare AI")
 
 app.add_middleware(
     CORSMiddleware,
@@ -18,6 +20,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+FRONTEND_DIR = BASE_DIR / "frontend"
+app.mount("/static", StaticFiles(directory=FRONTEND_DIR / "static"), name="static")
 
 
 class ChatRequest(BaseModel):
@@ -47,6 +52,12 @@ def save_test_log(user_message: str, reply: str, iterations: int, logs: list[dic
         json.dumps(existing, indent=2, ensure_ascii=False, default=str),
         encoding="utf-8",
     )
+
+
+@app.get("/")
+def serve_home():
+    """Serve the DiabetesCare AI frontend page."""
+    return FileResponse(FRONTEND_DIR / "templates" / "index.html")
 
 
 @app.get("/health")
