@@ -1,48 +1,229 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Diabetes Risk Assistant</title>
-  <link rel="stylesheet" href="/static/style.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DiabetesCare AI — Diabetes Risk Assessment &amp; Knowledge Expert</title>
+    <meta name="description"
+        content="DiabetesCare AI — intelligent diabetes risk assessment, screening, and prevention assistant." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="/static/style.css" />
 </head>
+
 <body>
-  <header>
-    <h1>Diabetes Risk Assistant</h1>
-    <span id="health" class="health" title="Checking API..."><i></i><span>checking</span></span>
-  </header>
+    <!-- Animated medical background -->
+    <div class="bg-scene" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+        <div class="bg-grid"></div>
+        <span class="float-cross c1">+</span>
+        <span class="float-cross c2">+</span>
+        <span class="float-cross c3">+</span>
+        <span class="float-cross c4">+</span>
+    </div>
 
-  <main>
-    <aside>
-      <h2>Quick risk check</h2>
-      <form id="metrics">
-        <label>Age <input name="age" type="number" min="1" max="120" required></label>
-        <label>Glucose (mg/dL) <input name="glucose" type="number" min="1" step="any" required></label>
-        <label>BMI <input name="bmi" type="number" min="1" step="any" required></label>
-        <label>Blood pressure (mmHg) <input name="bp" type="number" min="1" step="any"></label>
-        <button type="submit">Assess my risk</button>
-      </form>
-      <h2>Try asking</h2>
-      <div id="chips">
-        <button type="button">What are the early symptoms of diabetes?</button>
-        <button type="button">Which screening tests detect prediabetes?</button>
-        <button type="button">How can I prevent type 2 diabetes?</button>
-        <button type="button">What complications can diabetes cause?</button>
-      </div>
-    </aside>
+    <div class="app-shell">
+        <!-- Header -->
+        <header class="topbar reveal" style="--d: 0s">
+            <div class="brand">
+                <div class="brand-badge" aria-hidden="true">
+                    <span class="badge-ring"></span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                        <path d="M3.2 12h4.3l1.5-3 3 6 1.5-3h7.3" class="pulse-path" />
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1><span data-i18n="brandName">DiabetesCare</span> <span class="brand-ai">AI</span></h1>
+                    <p class="subtitle" data-i18n="subtitle">Diabetes Risk Assessment &amp; Care Expert</p>
+                </div>
+            </div>
 
-    <section class="chat">
-      <div id="messages" aria-live="polite">
-        <div class="msg assistant"><div class="bubble">Hi! Ask me about diabetes risk, symptoms, screening tests or prevention, or fill in the quick risk check.</div></div>
-      </div>
-      <form id="composer">
-        <textarea id="input" rows="1" placeholder="Type your question..." required></textarea>
-        <button type="submit" id="send">Send</button>
-      </form>
-    </section>
-  </main>
+            <div class="header-controls">
+                <button type="button" id="langToggle" class="lang-toggle" aria-label="Switch language">
+                    <span class="lang-opt" data-lang="en">EN</span>
+                    <span class="lang-opt" data-lang="ar">ع</span>
+                    <span class="lang-thumb" aria-hidden="true"></span>
+                </button>
+            </div>
+        </header>
 
-  <footer>For educational risk assessment only, not medical diagnosis.</footer>
-  <script src="/static/app.js"></script>
+        <!-- Clinical Safety Notice -->
+        <div class="disclaimer-banner reveal" style="--d: .08s" role="note">
+            <span class="disclaimer-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="M12 8v4" />
+                    <path d="M12 16h.01" />
+                </svg>
+            </span>
+            <p><strong data-i18n="noticeTitle">Clinical Notice:</strong> <span data-i18n="noticeBody">AI-assisted
+                    diabetes risk assessment and guidance only — not a clinical diagnosis or medication prescription.
+                    Seek urgent medical care immediately for severe symptoms (very low/high blood sugar, confusion,
+                    chest pain, or rapid breathing).</span></p>
+        </div>
+
+        <!-- Main Chat Workspace -->
+        <main class="chat-panel reveal" style="--d: .16s" aria-label="Diabetes Care Chat">
+            <div class="panel-head">
+                <div class="assistant-id">
+                    <div class="assistant-avatar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+                            <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+                            <circle cx="20" cy="10" r="2" />
+                        </svg>
+                        <span class="avatar-online"></span>
+                    </div>
+                    <div>
+                        <p class="assistant-name" data-i18n="assistantName">Diabetes Risk Expert</p>
+                        <p class="assistant-meta" data-i18n="assistantMeta">Multi-Tool AI · ML Model, Neo4j Graph &amp;
+                            RAG</p>
+                    </div>
+                </div>
+                <svg class="ecg" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true">
+                    <path
+                        d="M0 20 H70 L80 20 L88 8 L96 32 L104 4 L112 36 L120 20 H190 L198 20 L206 10 L214 30 L222 20 H300" />
+                </svg>
+            </div>
+
+            <div id="messages" class="messages" aria-live="polite">
+                <article class="msg bot-msg welcome">
+                    <div class="msg-avatar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3.2 12h4.3l1.5-3 3 6 1.5-3h7.3" />
+                        </svg>
+                    </div>
+                    <div class="msg-card">
+                        <div class="msg-header" hidden>
+                            <span class="role-tag" data-i18n="assistantName">Diabetes Risk Expert</span>
+                        </div>
+                        <div class="msg-body" data-i18n="welcome">Hello! Ask about diabetes symptoms, screening tests,
+                            or prevention. Share your age, fasting blood glucose, and BMI to get an AI-powered diabetes
+                            risk assessment.</div>
+                        <div class="suggestions" id="suggestions">
+                            <button type="button" class="chip" data-i18n="s1">My age is 48, fasting glucose is 145, and
+                                BMI is 31. What is my risk?</button>
+                            <button type="button" class="chip" data-i18n="s2">What are the early symptoms of Type 2
+                                diabetes?</button>
+                            <button type="button" class="chip" data-i18n="s3">What is the difference between HbA1c and
+                                fasting blood sugar?</button>
+                            <button type="button" class="chip" data-i18n="s4">How can I prevent Type 2 diabetes through
+                                diet and exercise?</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Camera Capture Box -->
+            <div id="cameraBox" class="camera-box hidden">
+                <div class="camera-header">
+                    <span class="rec-label"><span class="rec-dot"></span><span data-i18n="liveCamera">Live
+                            Camera</span></span>
+                    <button type="button" id="closeCamera" class="btn btn-ghost" data-i18n="close">Close</button>
+                </div>
+                <div class="video-frame">
+                    <video id="video" autoplay playsinline></video>
+                    <span class="scan-line" aria-hidden="true"></span>
+                </div>
+                <canvas id="canvas" class="hidden"></canvas>
+                <div class="camera-actions">
+                    <button type="button" id="snap" class="btn btn-secondary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <circle cx="12" cy="12" r="4" />
+                        </svg>
+                        <span data-i18n="capture">Capture Photo</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Attached Image Preview -->
+            <div id="imagePreviewBox" class="image-preview hidden">
+                <img id="previewImg" alt="Selected attachment" />
+                <div class="preview-info">
+                    <span class="preview-label" data-i18n="imageAttached">Image attached</span>
+                    <span class="preview-hint" data-i18n="imageHint">Will be included with your next message</span>
+                </div>
+                <button type="button" id="remove" class="btn btn-danger-soft" data-i18n="remove">Remove</button>
+            </div>
+
+            <!-- Input Composer -->
+            <form id="chatForm" class="composer">
+                <div class="composer-tools">
+                    <label for="image" class="btn btn-tool">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="3" />
+                            <circle cx="9" cy="9" r="2" />
+                            <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+                        </svg>
+                        <span data-i18n="attach">Attach Image</span>
+                        <input type="file" id="image" accept="image/png,image/jpeg,image/webp" hidden />
+                    </label>
+                    <button type="button" id="camera" class="btn btn-tool">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path
+                                d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                            <circle cx="12" cy="13" r="3" />
+                        </svg>
+                        <span data-i18n="camera">Camera</span>
+                    </button>
+                    <button type="button" id="mic" class="btn btn-tool">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="2" width="6" height="12" rx="3" />
+                            <path d="M19 10v1a7 7 0 0 1-14 0v-1" />
+                            <path d="M12 18v4" />
+                        </svg>
+                        <span id="micLabel" data-i18n="mic">Mic</span>
+                    </button>
+                    <button type="button" id="listen" class="btn btn-tool">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M11 5 6 9H2v6h4l5 4V5z" />
+                            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                            <path d="M19 5a10 10 0 0 1 0 14" />
+                        </svg>
+                        <span data-i18n="listen">Listen</span>
+                    </button>
+                </div>
+
+                <div class="input-row">
+                    <input type="text" id="message" data-i18n-placeholder="placeholder"
+                        placeholder="Ask about diabetes risk, symptoms, or share glucose, BMI & age..."
+                        autocomplete="off" required />
+                    <button type="submit" id="sendBtn" class="btn btn-primary" aria-label="Send">
+                        <span class="send-label" data-i18n="send">Send</span>
+                        <svg class="send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m22 2-7 20-4-9-9-4Z" />
+                            <path d="M22 2 11 13" />
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </main>
+
+        <p class="footnote reveal" style="--d: .24s" data-i18n="footnote">For severe hypoglycemia or diabetic
+            emergencies, contact emergency services immediately.</p>
+    </div>
+
+    <script src="/static/app.js"></script>
 </body>
+
 </html>
