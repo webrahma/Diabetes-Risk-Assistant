@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diabetes Risk Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Diabetes Risk Assistant</h1>
+    <span id="health" class="health" title="Checking API..."><i></i><span>checking</span></span>
+  </header>
+
+  <main>
+    <aside>
+      <h2>Quick risk check</h2>
+      <form id="metrics">
+        <label>Age <input name="age" type="number" min="1" max="120" required></label>
+        <label>Glucose (mg/dL) <input name="glucose" type="number" min="1" step="any" required></label>
+        <label>BMI <input name="bmi" type="number" min="1" step="any" required></label>
+        <label>Blood pressure (mmHg) <input name="bp" type="number" min="1" step="any"></label>
+        <button type="submit">Assess my risk</button>
+      </form>
+      <h2>Try asking</h2>
+      <div id="chips">
+        <button type="button">What are the early symptoms of diabetes?</button>
+        <button type="button">Which screening tests detect prediabetes?</button>
+        <button type="button">How can I prevent type 2 diabetes?</button>
+        <button type="button">What complications can diabetes cause?</button>
+      </div>
+    </aside>
+
+    <section class="chat">
+      <div id="messages" aria-live="polite">
+        <div class="msg assistant"><div class="bubble">Hi! Ask me about diabetes risk, symptoms, screening tests or prevention, or fill in the quick risk check.</div></div>
+      </div>
+      <form id="composer">
+        <textarea id="input" rows="1" placeholder="Type your question..." required></textarea>
+        <button type="submit" id="send">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>For educational risk assessment only, not medical diagnosis.</footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

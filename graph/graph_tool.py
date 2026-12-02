@@ -24,6 +24,10 @@ _QUERIES = {
         "RETURN n.name AS name, labels(n)[0] AS label, n.description AS description",
     "biomarkers": _MATCH + "MATCH (n:Biomarker)-[r:DIAGNOSES|INDICATES|DETECTS]->(e) "
         "RETURN n.name AS name, labels(n)[0] AS label, n.unit AS unit, r.threshold AS threshold",
+    "screening_tests": _MATCH + "MATCH (n:ScreeningTest)-[:SCREENS_FOR|MEASURES]->(e) "
+        "RETURN DISTINCT n.name AS name, labels(n)[0] AS label, n.normal_range AS normal_range, "
+        "n.prediabetes_range AS prediabetes_range, n.diabetes_threshold AS diabetes_threshold, "
+        "n.fasting_required AS fasting_required",
     "related": _MATCH + "MATCH (e)-[r]-(n) "
         "RETURN n.name AS name, labels(n)[0] AS label, type(r) AS relationship, "
         "startNode(r) = e AS outgoing",
@@ -60,7 +64,7 @@ def query_graph(entity: str, query_type: str = "related") -> dict:
     """Look up `entity` (e.g. "Type 2 Diabetes", "Obesity") in the graph.
 
     query_type: one of risk_factors, complications, symptoms, medications,
-    lifestyle, biomarkers, related, multi_hop.
+    lifestyle, biomarkers, screening_tests, related, multi_hop.
     """
     if not isinstance(entity, str) or not entity.strip():
         return _error("entity must be a non-empty string")
@@ -92,3 +96,18 @@ def query_graph(entity: str, query_type: str = "related") -> dict:
             "count": len(rows),
         },
     }
+
+
+def query_diabetes_graph(entity: str) -> dict:
+    """Entry point used by agent/workflow.py: all direct relations of `entity`."""
+    res = query_graph(entity, "related")
+    if res["status"] != "success":
+        return res
+    d = res["data"]
+    relations = [
+        {"type": r["relationship"], "target": r["name"], "target_type": r["label"],
+         "direction": "outgoing" if r["outgoing"] else "incoming"}
+        for r in d["results"]
+    ]
+    return {"status": "ok", "source": "neo4j", "entity": d["entity"],
+            "entity_type": d["entity_type"], "relations": relations}

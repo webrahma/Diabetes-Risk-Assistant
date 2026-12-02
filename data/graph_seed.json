@@ -1,145 +1,1075 @@
 {
   "nodes": [
-    {"label": "Condition", "name": "Type 2 Diabetes", "props": {"description": "Chronic insulin resistance with relative insulin deficiency", "diagnostic_hba1c_pct": 6.5}},
-    {"label": "Condition", "name": "Prediabetes", "props": {"description": "Elevated glucose below the diabetes threshold", "hba1c_range": "5.7-6.4%"}},
-    {"label": "Condition", "name": "Type 1 Diabetes", "props": {"description": "Autoimmune destruction of pancreatic beta cells"}},
-    {"label": "Condition", "name": "Gestational Diabetes", "props": {"description": "Glucose intolerance first recognised during pregnancy"}},
-    {"label": "Condition", "name": "Metabolic Syndrome", "props": {"description": "Cluster of obesity, hypertension, dyslipidemia and hyperglycemia"}},
-    {"label": "Condition", "name": "Insulin Resistance", "props": {"description": "Reduced tissue response to insulin"}},
-
-    {"label": "RiskFactor", "name": "Obesity", "props": {"description": "BMI of 30 or more", "modifiable": true}},
-    {"label": "RiskFactor", "name": "Overweight", "props": {"description": "BMI 25-29.9", "modifiable": true}},
-    {"label": "RiskFactor", "name": "Family History of Diabetes", "props": {"description": "First-degree relative with diabetes", "modifiable": false}},
-    {"label": "RiskFactor", "name": "Hypertension", "props": {"description": "Blood pressure of 130/80 mmHg or more", "modifiable": true}},
-    {"label": "RiskFactor", "name": "Physical Inactivity", "props": {"description": "Less than 150 minutes of moderate activity per week", "modifiable": true}},
-    {"label": "RiskFactor", "name": "Age Over 45", "props": {"description": "Risk rises with age", "modifiable": false}},
-    {"label": "RiskFactor", "name": "Smoking", "props": {"description": "Tobacco use impairs insulin sensitivity", "modifiable": true}},
-    {"label": "RiskFactor", "name": "High Sugar Diet", "props": {"description": "Frequent intake of sugar-sweetened foods and drinks", "modifiable": true}},
-    {"label": "RiskFactor", "name": "Polycystic Ovary Syndrome", "props": {"description": "Hormonal disorder linked to insulin resistance", "modifiable": false}},
-    {"label": "RiskFactor", "name": "History of Gestational Diabetes", "props": {"description": "Prior gestational diabetes", "modifiable": false}},
-    {"label": "RiskFactor", "name": "Dyslipidemia", "props": {"description": "High triglycerides and low HDL cholesterol", "modifiable": true}},
-
-    {"label": "Symptom", "name": "Polyuria", "props": {"description": "Frequent urination"}},
-    {"label": "Symptom", "name": "Polydipsia", "props": {"description": "Excessive thirst"}},
-    {"label": "Symptom", "name": "Polyphagia", "props": {"description": "Excessive hunger"}},
-    {"label": "Symptom", "name": "Fatigue", "props": {"description": "Persistent tiredness"}},
-    {"label": "Symptom", "name": "Blurred Vision", "props": {"description": "Fluctuating focus due to lens swelling"}},
-    {"label": "Symptom", "name": "Unexplained Weight Loss", "props": {"description": "Weight loss without dieting"}},
-    {"label": "Symptom", "name": "Slow Wound Healing", "props": {"description": "Cuts and sores heal slowly"}},
-    {"label": "Symptom", "name": "Acanthosis Nigricans", "props": {"description": "Dark velvety skin patches, a sign of insulin resistance"}},
-
-    {"label": "Complication", "name": "Diabetic Retinopathy", "props": {"description": "Damage to retinal blood vessels", "system": "eye"}},
-    {"label": "Complication", "name": "Diabetic Nephropathy", "props": {"description": "Kidney damage from chronic hyperglycemia", "system": "kidney"}},
-    {"label": "Complication", "name": "Diabetic Neuropathy", "props": {"description": "Nerve damage, usually in feet and hands", "system": "nerve"}},
-    {"label": "Complication", "name": "Cardiovascular Disease", "props": {"description": "Heart attack and stroke risk", "system": "cardiovascular"}},
-    {"label": "Complication", "name": "Diabetic Foot Ulcer", "props": {"description": "Non-healing foot wounds", "system": "foot"}},
-    {"label": "Complication", "name": "Diabetic Ketoacidosis", "props": {"description": "Acute life-threatening insulin deficiency state", "system": "metabolic"}},
-
-    {"label": "Medication", "name": "Metformin", "props": {"drug_class": "Biguanide", "first_line": true, "note": "Reduces hepatic glucose output"}},
-    {"label": "Medication", "name": "Insulin", "props": {"drug_class": "Hormone", "first_line": false, "note": "Required in type 1 diabetes"}},
-    {"label": "Medication", "name": "Empagliflozin", "props": {"drug_class": "SGLT2 inhibitor", "first_line": false, "note": "Cardio-renal benefit"}},
-    {"label": "Medication", "name": "Liraglutide", "props": {"drug_class": "GLP-1 receptor agonist", "first_line": false, "note": "Promotes weight loss"}},
-    {"label": "Medication", "name": "Gliclazide", "props": {"drug_class": "Sulfonylurea", "first_line": false, "note": "Hypoglycemia risk"}},
-    {"label": "Medication", "name": "Statin", "props": {"drug_class": "HMG-CoA reductase inhibitor", "first_line": false, "note": "Lowers cardiovascular risk"}},
-    {"label": "Medication", "name": "ACE Inhibitor", "props": {"drug_class": "Antihypertensive", "first_line": false, "note": "Protects kidneys"}},
-
-    {"label": "LifestyleIntervention", "name": "Weight Loss", "props": {"description": "5-7% body weight reduction", "evidence": "Diabetes Prevention Program"}},
-    {"label": "LifestyleIntervention", "name": "Regular Exercise", "props": {"description": "150 minutes per week of moderate activity", "evidence": "ADA guidelines"}},
-    {"label": "LifestyleIntervention", "name": "Mediterranean Diet", "props": {"description": "Vegetables, whole grains, olive oil, fish", "evidence": "PREDIMED"}},
-    {"label": "LifestyleIntervention", "name": "Smoking Cessation", "props": {"description": "Quit tobacco use", "evidence": "ADA guidelines"}},
-    {"label": "LifestyleIntervention", "name": "Reduce Sugar Intake", "props": {"description": "Avoid sugar-sweetened beverages", "evidence": "WHO guidance"}},
-    {"label": "LifestyleIntervention", "name": "Annual Eye Exam", "props": {"description": "Dilated retinal screening", "evidence": "ADA guidelines"}},
-    {"label": "LifestyleIntervention", "name": "Daily Foot Care", "props": {"description": "Daily foot inspection and proper footwear", "evidence": "ADA guidelines"}},
-
-    {"label": "Biomarker", "name": "HbA1c", "props": {"unit": "%", "normal": "<5.7", "prediabetes": "5.7-6.4", "diabetes": ">=6.5"}},
-    {"label": "Biomarker", "name": "Fasting Plasma Glucose", "props": {"unit": "mg/dL", "normal": "<100", "prediabetes": "100-125", "diabetes": ">=126"}},
-    {"label": "Biomarker", "name": "Oral Glucose Tolerance Test", "props": {"unit": "mg/dL", "normal": "<140", "prediabetes": "140-199", "diabetes": ">=200"}},
-    {"label": "Biomarker", "name": "BMI", "props": {"unit": "kg/m2", "normal": "18.5-24.9", "overweight": "25-29.9", "obese": ">=30"}},
-    {"label": "Biomarker", "name": "Urine Albumin-to-Creatinine Ratio", "props": {"unit": "mg/g", "normal": "<30", "abnormal": ">=30"}},
-    {"label": "Biomarker", "name": "LDL Cholesterol", "props": {"unit": "mg/dL", "target": "<100"}}
+    {
+      "label": "Condition",
+      "name": "Type 2 Diabetes",
+      "props": {
+        "description": "Chronic insulin resistance with relative insulin deficiency",
+        "diagnostic_hba1c_pct": 6.5
+      }
+    },
+    {
+      "label": "Condition",
+      "name": "Prediabetes",
+      "props": {
+        "description": "Elevated glucose below the diabetes threshold",
+        "hba1c_range": "5.7-6.4%"
+      }
+    },
+    {
+      "label": "Condition",
+      "name": "Type 1 Diabetes",
+      "props": {
+        "description": "Autoimmune destruction of pancreatic beta cells"
+      }
+    },
+    {
+      "label": "Condition",
+      "name": "Gestational Diabetes",
+      "props": {
+        "description": "Glucose intolerance first recognised during pregnancy"
+      }
+    },
+    {
+      "label": "Condition",
+      "name": "Metabolic Syndrome",
+      "props": {
+        "description": "Cluster of obesity, hypertension, dyslipidemia and hyperglycemia"
+      }
+    },
+    {
+      "label": "Condition",
+      "name": "Insulin Resistance",
+      "props": {
+        "description": "Reduced tissue response to insulin"
+      }
+    },
+    {
+      "label": "RiskFactor",
+      "name": "Obesity",
+      "props": {
+        "description": "BMI of 30 or more",
+        "modifiable": true
+      }
+    },
+    {
+      "label": "RiskFactor",
+      "name": "Overweight",
+      "props": {
+        "description": "BMI 25-29.9",
+        "modifiable": true
+      }
+    },
+    {
+      "label": "RiskFactor",
+      "name": "Family History of Diabetes",
+      "props": {
+        "description": "First-degree relative with diabetes",
+        "modifiable": false
+      }
+    },
+    {
+      "label": "RiskFactor",
+      "name": "Hypertension",
+      "props": {
+        "description": "Blood pressure of 130/80 mmHg or more",
+        "modifiable": true
+      }
+    },
+    {
+      "label": "RiskFactor",
+      "name": "Physical Inactivity",
+      "props": {
+        "description": "Less than 150 minutes of moderate activity per week",
+        "modifiable": true
+      }
+    },
+    {
+      "label": "RiskFactor",
+      "name": "Age Over 45",
+      "props": {
+        "description": "Risk rises with age",
+        "modifiable": false
+      }
+    },
+    {
+      "label": "RiskFactor",
+      "name": "Smoking",
+      "props": {
+        "description": "Tobacco use impairs insulin sensitivity",
+        "modifiable": true
+      }
+    },
+    {
+      "label": "RiskFactor",
+      "name": "High Sugar Diet",
+      "props": {
+        "description": "Frequent intake of sugar-sweetened foods and drinks",
+        "modifiable": true
+      }
+    },
+    {
+      "label": "RiskFactor",
+      "name": "Polycystic Ovary Syndrome",
+      "props": {
+        "description": "Hormonal disorder linked to insulin resistance",
+        "modifiable": false
+      }
+    },
+    {
+      "label": "RiskFactor",
+      "name": "History of Gestational Diabetes",
+      "props": {
+        "description": "Prior gestational diabetes",
+        "modifiable": false
+      }
+    },
+    {
+      "label": "RiskFactor",
+      "name": "Dyslipidemia",
+      "props": {
+        "description": "High triglycerides and low HDL cholesterol",
+        "modifiable": true
+      }
+    },
+    {
+      "label": "Symptom",
+      "name": "Polyuria",
+      "props": {
+        "description": "Frequent urination"
+      }
+    },
+    {
+      "label": "Symptom",
+      "name": "Polydipsia",
+      "props": {
+        "description": "Excessive thirst"
+      }
+    },
+    {
+      "label": "Symptom",
+      "name": "Polyphagia",
+      "props": {
+        "description": "Excessive hunger"
+      }
+    },
+    {
+      "label": "Symptom",
+      "name": "Fatigue",
+      "props": {
+        "description": "Persistent tiredness"
+      }
+    },
+    {
+      "label": "Symptom",
+      "name": "Blurred Vision",
+      "props": {
+        "description": "Fluctuating focus due to lens swelling"
+      }
+    },
+    {
+      "label": "Symptom",
+      "name": "Unexplained Weight Loss",
+      "props": {
+        "description": "Weight loss without dieting"
+      }
+    },
+    {
+      "label": "Symptom",
+      "name": "Slow Wound Healing",
+      "props": {
+        "description": "Cuts and sores heal slowly"
+      }
+    },
+    {
+      "label": "Symptom",
+      "name": "Acanthosis Nigricans",
+      "props": {
+        "description": "Dark velvety skin patches, a sign of insulin resistance"
+      }
+    },
+    {
+      "label": "Complication",
+      "name": "Diabetic Retinopathy",
+      "props": {
+        "description": "Damage to retinal blood vessels",
+        "system": "eye"
+      }
+    },
+    {
+      "label": "Complication",
+      "name": "Diabetic Nephropathy",
+      "props": {
+        "description": "Kidney damage from chronic hyperglycemia",
+        "system": "kidney"
+      }
+    },
+    {
+      "label": "Complication",
+      "name": "Diabetic Neuropathy",
+      "props": {
+        "description": "Nerve damage, usually in feet and hands",
+        "system": "nerve"
+      }
+    },
+    {
+      "label": "Complication",
+      "name": "Cardiovascular Disease",
+      "props": {
+        "description": "Heart attack and stroke risk",
+        "system": "cardiovascular"
+      }
+    },
+    {
+      "label": "Complication",
+      "name": "Diabetic Foot Ulcer",
+      "props": {
+        "description": "Non-healing foot wounds",
+        "system": "foot"
+      }
+    },
+    {
+      "label": "Complication",
+      "name": "Diabetic Ketoacidosis",
+      "props": {
+        "description": "Acute life-threatening insulin deficiency state",
+        "system": "metabolic"
+      }
+    },
+    {
+      "label": "Medication",
+      "name": "Metformin",
+      "props": {
+        "drug_class": "Biguanide",
+        "first_line": true,
+        "note": "Reduces hepatic glucose output"
+      }
+    },
+    {
+      "label": "Medication",
+      "name": "Insulin",
+      "props": {
+        "drug_class": "Hormone",
+        "first_line": false,
+        "note": "Required in type 1 diabetes"
+      }
+    },
+    {
+      "label": "Medication",
+      "name": "Empagliflozin",
+      "props": {
+        "drug_class": "SGLT2 inhibitor",
+        "first_line": false,
+        "note": "Cardio-renal benefit"
+      }
+    },
+    {
+      "label": "Medication",
+      "name": "Liraglutide",
+      "props": {
+        "drug_class": "GLP-1 receptor agonist",
+        "first_line": false,
+        "note": "Promotes weight loss"
+      }
+    },
+    {
+      "label": "Medication",
+      "name": "Gliclazide",
+      "props": {
+        "drug_class": "Sulfonylurea",
+        "first_line": false,
+        "note": "Hypoglycemia risk"
+      }
+    },
+    {
+      "label": "Medication",
+      "name": "Statin",
+      "props": {
+        "drug_class": "HMG-CoA reductase inhibitor",
+        "first_line": false,
+        "note": "Lowers cardiovascular risk"
+      }
+    },
+    {
+      "label": "Medication",
+      "name": "ACE Inhibitor",
+      "props": {
+        "drug_class": "Antihypertensive",
+        "first_line": false,
+        "note": "Protects kidneys"
+      }
+    },
+    {
+      "label": "LifestyleIntervention",
+      "name": "Weight Loss",
+      "props": {
+        "description": "5-7% body weight reduction",
+        "evidence": "Diabetes Prevention Program"
+      }
+    },
+    {
+      "label": "LifestyleIntervention",
+      "name": "Regular Exercise",
+      "props": {
+        "description": "150 minutes per week of moderate activity",
+        "evidence": "ADA guidelines"
+      }
+    },
+    {
+      "label": "LifestyleIntervention",
+      "name": "Mediterranean Diet",
+      "props": {
+        "description": "Vegetables, whole grains, olive oil, fish",
+        "evidence": "PREDIMED"
+      }
+    },
+    {
+      "label": "LifestyleIntervention",
+      "name": "Smoking Cessation",
+      "props": {
+        "description": "Quit tobacco use",
+        "evidence": "ADA guidelines"
+      }
+    },
+    {
+      "label": "LifestyleIntervention",
+      "name": "Reduce Sugar Intake",
+      "props": {
+        "description": "Avoid sugar-sweetened beverages",
+        "evidence": "WHO guidance"
+      }
+    },
+    {
+      "label": "LifestyleIntervention",
+      "name": "Annual Eye Exam",
+      "props": {
+        "description": "Dilated retinal screening",
+        "evidence": "ADA guidelines"
+      }
+    },
+    {
+      "label": "LifestyleIntervention",
+      "name": "Daily Foot Care",
+      "props": {
+        "description": "Daily foot inspection and proper footwear",
+        "evidence": "ADA guidelines"
+      }
+    },
+    {
+      "label": "Biomarker",
+      "name": "HbA1c",
+      "props": {
+        "unit": "%",
+        "normal": "<5.7",
+        "prediabetes": "5.7-6.4",
+        "diabetes": ">=6.5"
+      }
+    },
+    {
+      "label": "Biomarker",
+      "name": "Fasting Plasma Glucose",
+      "props": {
+        "unit": "mg/dL",
+        "normal": "<100",
+        "prediabetes": "100-125",
+        "diabetes": ">=126"
+      }
+    },
+    {
+      "label": "Biomarker",
+      "name": "Oral Glucose Tolerance Test",
+      "props": {
+        "unit": "mg/dL",
+        "normal": "<140",
+        "prediabetes": "140-199",
+        "diabetes": ">=200"
+      }
+    },
+    {
+      "label": "Biomarker",
+      "name": "BMI",
+      "props": {
+        "unit": "kg/m2",
+        "normal": "18.5-24.9",
+        "overweight": "25-29.9",
+        "obese": ">=30"
+      }
+    },
+    {
+      "label": "Biomarker",
+      "name": "Urine Albumin-to-Creatinine Ratio",
+      "props": {
+        "unit": "mg/g",
+        "normal": "<30",
+        "abnormal": ">=30"
+      }
+    },
+    {
+      "label": "Biomarker",
+      "name": "LDL Cholesterol",
+      "props": {
+        "unit": "mg/dL",
+        "target": "<100"
+      }
+    },
+    {
+      "label": "ScreeningTest",
+      "name": "HbA1c Test",
+      "props": {
+        "normal_range": "<5.7%",
+        "prediabetes_range": "5.7-6.4%",
+        "diabetes_threshold": ">=6.5%",
+        "unit": "%",
+        "fasting_required": false,
+        "description": "Average blood glucose over the past 2-3 months"
+      }
+    },
+    {
+      "label": "ScreeningTest",
+      "name": "Fasting Plasma Glucose Test",
+      "props": {
+        "normal_range": "<100 mg/dL",
+        "prediabetes_range": "100-125 mg/dL",
+        "diabetes_threshold": ">=126 mg/dL",
+        "unit": "mg/dL",
+        "fasting_required": true,
+        "description": "Glucose after at least 8 hours without food"
+      }
+    },
+    {
+      "label": "ScreeningTest",
+      "name": "Oral Glucose Tolerance Test (OGTT)",
+      "props": {
+        "normal_range": "<140 mg/dL at 2h",
+        "prediabetes_range": "140-199 mg/dL at 2h",
+        "diabetes_threshold": ">=200 mg/dL at 2h",
+        "unit": "mg/dL",
+        "fasting_required": true,
+        "description": "Glucose 2 hours after a 75 g glucose load"
+      }
+    },
+    {
+      "label": "ScreeningTest",
+      "name": "Random Plasma Glucose Test",
+      "props": {
+        "normal_range": "n/a",
+        "prediabetes_range": "n/a",
+        "diabetes_threshold": ">=200 mg/dL with classic symptoms",
+        "unit": "mg/dL",
+        "fasting_required": false,
+        "description": "Glucose at any time of day; diagnostic only with symptoms"
+      }
+    }
   ],
   "relationships": [
-    {"from": "Obesity", "type": "INCREASES_RISK_OF", "to": "Type 2 Diabetes", "props": {"strength": "high"}},
-    {"from": "Overweight", "type": "INCREASES_RISK_OF", "to": "Type 2 Diabetes", "props": {"strength": "moderate"}},
-    {"from": "Family History of Diabetes", "type": "INCREASES_RISK_OF", "to": "Type 2 Diabetes", "props": {"strength": "high"}},
-    {"from": "Family History of Diabetes", "type": "INCREASES_RISK_OF", "to": "Type 1 Diabetes", "props": {"strength": "moderate"}},
-    {"from": "Hypertension", "type": "INCREASES_RISK_OF", "to": "Type 2 Diabetes", "props": {"strength": "moderate"}},
-    {"from": "Physical Inactivity", "type": "INCREASES_RISK_OF", "to": "Type 2 Diabetes", "props": {"strength": "moderate"}},
-    {"from": "Age Over 45", "type": "INCREASES_RISK_OF", "to": "Type 2 Diabetes", "props": {"strength": "moderate"}},
-    {"from": "Smoking", "type": "INCREASES_RISK_OF", "to": "Type 2 Diabetes", "props": {"strength": "moderate"}},
-    {"from": "High Sugar Diet", "type": "INCREASES_RISK_OF", "to": "Type 2 Diabetes", "props": {"strength": "moderate"}},
-    {"from": "Polycystic Ovary Syndrome", "type": "INCREASES_RISK_OF", "to": "Type 2 Diabetes", "props": {"strength": "moderate"}},
-    {"from": "Dyslipidemia", "type": "INCREASES_RISK_OF", "to": "Type 2 Diabetes", "props": {"strength": "moderate"}},
-    {"from": "History of Gestational Diabetes", "type": "INCREASES_RISK_OF", "to": "Type 2 Diabetes", "props": {"strength": "high"}},
-    {"from": "Obesity", "type": "INCREASES_RISK_OF", "to": "Insulin Resistance", "props": {"strength": "high"}},
-    {"from": "Obesity", "type": "INCREASES_RISK_OF", "to": "Hypertension", "props": {"strength": "moderate"}},
-    {"from": "Physical Inactivity", "type": "INCREASES_RISK_OF", "to": "Obesity", "props": {"strength": "moderate"}},
-    {"from": "High Sugar Diet", "type": "INCREASES_RISK_OF", "to": "Obesity", "props": {"strength": "moderate"}},
-    {"from": "Insulin Resistance", "type": "INCREASES_RISK_OF", "to": "Type 2 Diabetes", "props": {"strength": "high"}},
-    {"from": "Insulin Resistance", "type": "ASSOCIATED_WITH", "to": "Metabolic Syndrome", "props": {}},
-    {"from": "Prediabetes", "type": "INCREASES_RISK_OF", "to": "Type 2 Diabetes", "props": {"strength": "high", "note": "5-10% per year progress"}},
-    {"from": "Gestational Diabetes", "type": "INCREASES_RISK_OF", "to": "Type 2 Diabetes", "props": {"strength": "high"}},
-
-    {"from": "Polyuria", "type": "INDICATES", "to": "Type 2 Diabetes", "props": {}},
-    {"from": "Polydipsia", "type": "INDICATES", "to": "Type 2 Diabetes", "props": {}},
-    {"from": "Polyphagia", "type": "INDICATES", "to": "Type 2 Diabetes", "props": {}},
-    {"from": "Fatigue", "type": "INDICATES", "to": "Type 2 Diabetes", "props": {}},
-    {"from": "Blurred Vision", "type": "INDICATES", "to": "Type 2 Diabetes", "props": {}},
-    {"from": "Slow Wound Healing", "type": "INDICATES", "to": "Type 2 Diabetes", "props": {}},
-    {"from": "Unexplained Weight Loss", "type": "INDICATES", "to": "Type 1 Diabetes", "props": {}},
-    {"from": "Polyuria", "type": "INDICATES", "to": "Type 1 Diabetes", "props": {}},
-    {"from": "Acanthosis Nigricans", "type": "INDICATES", "to": "Insulin Resistance", "props": {}},
-
-    {"from": "Type 2 Diabetes", "type": "CAUSES", "to": "Diabetic Retinopathy", "props": {"mechanism": "Chronic hyperglycemia damages retinal vessels"}},
-    {"from": "Type 2 Diabetes", "type": "CAUSES", "to": "Diabetic Nephropathy", "props": {"mechanism": "Glomerular damage"}},
-    {"from": "Type 2 Diabetes", "type": "CAUSES", "to": "Diabetic Neuropathy", "props": {"mechanism": "Nerve ischemia and glycation"}},
-    {"from": "Type 2 Diabetes", "type": "CAUSES", "to": "Cardiovascular Disease", "props": {"mechanism": "Accelerated atherosclerosis"}},
-    {"from": "Diabetic Neuropathy", "type": "CAUSES", "to": "Diabetic Foot Ulcer", "props": {}},
-    {"from": "Type 1 Diabetes", "type": "CAUSES", "to": "Diabetic Ketoacidosis", "props": {}},
-    {"from": "Type 1 Diabetes", "type": "CAUSES", "to": "Diabetic Retinopathy", "props": {}},
-    {"from": "Metabolic Syndrome", "type": "INCREASES_RISK_OF", "to": "Cardiovascular Disease", "props": {"strength": "high"}},
-
-    {"from": "Metformin", "type": "MANAGES", "to": "Type 2 Diabetes", "props": {"line": "first"}},
-    {"from": "Metformin", "type": "MANAGES", "to": "Prediabetes", "props": {"line": "adjunct"}},
-    {"from": "Metformin", "type": "MANAGES", "to": "Insulin Resistance", "props": {}},
-    {"from": "Insulin", "type": "MANAGES", "to": "Type 1 Diabetes", "props": {"line": "required"}},
-    {"from": "Insulin", "type": "MANAGES", "to": "Type 2 Diabetes", "props": {"line": "advanced"}},
-    {"from": "Insulin", "type": "MANAGES", "to": "Gestational Diabetes", "props": {}},
-    {"from": "Empagliflozin", "type": "MANAGES", "to": "Type 2 Diabetes", "props": {"line": "second"}},
-    {"from": "Liraglutide", "type": "MANAGES", "to": "Type 2 Diabetes", "props": {"line": "second"}},
-    {"from": "Gliclazide", "type": "MANAGES", "to": "Type 2 Diabetes", "props": {"line": "second"}},
-    {"from": "Statin", "type": "MITIGATES", "to": "Cardiovascular Disease", "props": {}},
-    {"from": "Statin", "type": "MANAGES", "to": "Dyslipidemia", "props": {}},
-    {"from": "ACE Inhibitor", "type": "MITIGATES", "to": "Diabetic Nephropathy", "props": {}},
-    {"from": "ACE Inhibitor", "type": "MANAGES", "to": "Hypertension", "props": {}},
-    {"from": "Empagliflozin", "type": "MITIGATES", "to": "Diabetic Nephropathy", "props": {}},
-    {"from": "Empagliflozin", "type": "MITIGATES", "to": "Cardiovascular Disease", "props": {}},
-    {"from": "Liraglutide", "type": "MITIGATES", "to": "Obesity", "props": {}},
-
-    {"from": "Weight Loss", "type": "MITIGATES", "to": "Obesity", "props": {}},
-    {"from": "Weight Loss", "type": "MITIGATES", "to": "Type 2 Diabetes", "props": {"effect": "58% incidence reduction in DPP"}},
-    {"from": "Weight Loss", "type": "MITIGATES", "to": "Prediabetes", "props": {}},
-    {"from": "Regular Exercise", "type": "MITIGATES", "to": "Physical Inactivity", "props": {}},
-    {"from": "Regular Exercise", "type": "MITIGATES", "to": "Insulin Resistance", "props": {}},
-    {"from": "Regular Exercise", "type": "MITIGATES", "to": "Type 2 Diabetes", "props": {}},
-    {"from": "Regular Exercise", "type": "MITIGATES", "to": "Hypertension", "props": {}},
-    {"from": "Mediterranean Diet", "type": "MITIGATES", "to": "Type 2 Diabetes", "props": {}},
-    {"from": "Mediterranean Diet", "type": "MITIGATES", "to": "Cardiovascular Disease", "props": {}},
-    {"from": "Smoking Cessation", "type": "MITIGATES", "to": "Smoking", "props": {}},
-    {"from": "Smoking Cessation", "type": "MITIGATES", "to": "Cardiovascular Disease", "props": {}},
-    {"from": "Reduce Sugar Intake", "type": "MITIGATES", "to": "High Sugar Diet", "props": {}},
-    {"from": "Annual Eye Exam", "type": "DETECTS", "to": "Diabetic Retinopathy", "props": {}},
-    {"from": "Daily Foot Care", "type": "MITIGATES", "to": "Diabetic Foot Ulcer", "props": {}},
-
-    {"from": "HbA1c", "type": "DIAGNOSES", "to": "Type 2 Diabetes", "props": {"threshold": ">=6.5%"}},
-    {"from": "HbA1c", "type": "DIAGNOSES", "to": "Prediabetes", "props": {"threshold": "5.7-6.4%"}},
-    {"from": "Fasting Plasma Glucose", "type": "DIAGNOSES", "to": "Type 2 Diabetes", "props": {"threshold": ">=126 mg/dL"}},
-    {"from": "Fasting Plasma Glucose", "type": "DIAGNOSES", "to": "Prediabetes", "props": {"threshold": "100-125 mg/dL"}},
-    {"from": "Oral Glucose Tolerance Test", "type": "DIAGNOSES", "to": "Type 2 Diabetes", "props": {"threshold": ">=200 mg/dL"}},
-    {"from": "Oral Glucose Tolerance Test", "type": "DIAGNOSES", "to": "Gestational Diabetes", "props": {}},
-    {"from": "BMI", "type": "INDICATES", "to": "Obesity", "props": {"threshold": ">=30"}},
-    {"from": "BMI", "type": "INDICATES", "to": "Overweight", "props": {"threshold": "25-29.9"}},
-    {"from": "Urine Albumin-to-Creatinine Ratio", "type": "DETECTS", "to": "Diabetic Nephropathy", "props": {}},
-    {"from": "LDL Cholesterol", "type": "ASSOCIATED_WITH", "to": "Dyslipidemia", "props": {}}
+    {
+      "from": "Obesity",
+      "type": "INCREASES_RISK_OF",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "strength": "high"
+      }
+    },
+    {
+      "from": "Overweight",
+      "type": "INCREASES_RISK_OF",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "strength": "moderate"
+      }
+    },
+    {
+      "from": "Family History of Diabetes",
+      "type": "INCREASES_RISK_OF",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "strength": "high"
+      }
+    },
+    {
+      "from": "Family History of Diabetes",
+      "type": "INCREASES_RISK_OF",
+      "to": "Type 1 Diabetes",
+      "props": {
+        "strength": "moderate"
+      }
+    },
+    {
+      "from": "Hypertension",
+      "type": "INCREASES_RISK_OF",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "strength": "moderate"
+      }
+    },
+    {
+      "from": "Physical Inactivity",
+      "type": "INCREASES_RISK_OF",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "strength": "moderate"
+      }
+    },
+    {
+      "from": "Age Over 45",
+      "type": "INCREASES_RISK_OF",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "strength": "moderate"
+      }
+    },
+    {
+      "from": "Smoking",
+      "type": "INCREASES_RISK_OF",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "strength": "moderate"
+      }
+    },
+    {
+      "from": "High Sugar Diet",
+      "type": "INCREASES_RISK_OF",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "strength": "moderate"
+      }
+    },
+    {
+      "from": "Polycystic Ovary Syndrome",
+      "type": "INCREASES_RISK_OF",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "strength": "moderate"
+      }
+    },
+    {
+      "from": "Dyslipidemia",
+      "type": "INCREASES_RISK_OF",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "strength": "moderate"
+      }
+    },
+    {
+      "from": "History of Gestational Diabetes",
+      "type": "INCREASES_RISK_OF",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "strength": "high"
+      }
+    },
+    {
+      "from": "Obesity",
+      "type": "INCREASES_RISK_OF",
+      "to": "Insulin Resistance",
+      "props": {
+        "strength": "high"
+      }
+    },
+    {
+      "from": "Obesity",
+      "type": "INCREASES_RISK_OF",
+      "to": "Hypertension",
+      "props": {
+        "strength": "moderate"
+      }
+    },
+    {
+      "from": "Physical Inactivity",
+      "type": "INCREASES_RISK_OF",
+      "to": "Obesity",
+      "props": {
+        "strength": "moderate"
+      }
+    },
+    {
+      "from": "High Sugar Diet",
+      "type": "INCREASES_RISK_OF",
+      "to": "Obesity",
+      "props": {
+        "strength": "moderate"
+      }
+    },
+    {
+      "from": "Insulin Resistance",
+      "type": "INCREASES_RISK_OF",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "strength": "high"
+      }
+    },
+    {
+      "from": "Insulin Resistance",
+      "type": "ASSOCIATED_WITH",
+      "to": "Metabolic Syndrome",
+      "props": {}
+    },
+    {
+      "from": "Prediabetes",
+      "type": "INCREASES_RISK_OF",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "strength": "high",
+        "note": "5-10% per year progress"
+      }
+    },
+    {
+      "from": "Gestational Diabetes",
+      "type": "INCREASES_RISK_OF",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "strength": "high"
+      }
+    },
+    {
+      "from": "Polyuria",
+      "type": "INDICATES",
+      "to": "Type 2 Diabetes",
+      "props": {}
+    },
+    {
+      "from": "Polydipsia",
+      "type": "INDICATES",
+      "to": "Type 2 Diabetes",
+      "props": {}
+    },
+    {
+      "from": "Polyphagia",
+      "type": "INDICATES",
+      "to": "Type 2 Diabetes",
+      "props": {}
+    },
+    {
+      "from": "Fatigue",
+      "type": "INDICATES",
+      "to": "Type 2 Diabetes",
+      "props": {}
+    },
+    {
+      "from": "Blurred Vision",
+      "type": "INDICATES",
+      "to": "Type 2 Diabetes",
+      "props": {}
+    },
+    {
+      "from": "Slow Wound Healing",
+      "type": "INDICATES",
+      "to": "Type 2 Diabetes",
+      "props": {}
+    },
+    {
+      "from": "Unexplained Weight Loss",
+      "type": "INDICATES",
+      "to": "Type 1 Diabetes",
+      "props": {}
+    },
+    {
+      "from": "Polyuria",
+      "type": "INDICATES",
+      "to": "Type 1 Diabetes",
+      "props": {}
+    },
+    {
+      "from": "Acanthosis Nigricans",
+      "type": "INDICATES",
+      "to": "Insulin Resistance",
+      "props": {}
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "type": "CAUSES",
+      "to": "Diabetic Retinopathy",
+      "props": {
+        "mechanism": "Chronic hyperglycemia damages retinal vessels"
+      }
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "type": "CAUSES",
+      "to": "Diabetic Nephropathy",
+      "props": {
+        "mechanism": "Glomerular damage"
+      }
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "type": "CAUSES",
+      "to": "Diabetic Neuropathy",
+      "props": {
+        "mechanism": "Nerve ischemia and glycation"
+      }
+    },
+    {
+      "from": "Type 2 Diabetes",
+      "type": "CAUSES",
+      "to": "Cardiovascular Disease",
+      "props": {
+        "mechanism": "Accelerated atherosclerosis"
+      }
+    },
+    {
+      "from": "Diabetic Neuropathy",
+      "type": "CAUSES",
+      "to": "Diabetic Foot Ulcer",
+      "props": {}
+    },
+    {
+      "from": "Type 1 Diabetes",
+      "type": "CAUSES",
+      "to": "Diabetic Ketoacidosis",
+      "props": {}
+    },
+    {
+      "from": "Type 1 Diabetes",
+      "type": "CAUSES",
+      "to": "Diabetic Retinopathy",
+      "props": {}
+    },
+    {
+      "from": "Metabolic Syndrome",
+      "type": "INCREASES_RISK_OF",
+      "to": "Cardiovascular Disease",
+      "props": {
+        "strength": "high"
+      }
+    },
+    {
+      "from": "Metformin",
+      "type": "MANAGES",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "line": "first"
+      }
+    },
+    {
+      "from": "Metformin",
+      "type": "MANAGES",
+      "to": "Prediabetes",
+      "props": {
+        "line": "adjunct"
+      }
+    },
+    {
+      "from": "Metformin",
+      "type": "MANAGES",
+      "to": "Insulin Resistance",
+      "props": {}
+    },
+    {
+      "from": "Insulin",
+      "type": "MANAGES",
+      "to": "Type 1 Diabetes",
+      "props": {
+        "line": "required"
+      }
+    },
+    {
+      "from": "Insulin",
+      "type": "MANAGES",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "line": "advanced"
+      }
+    },
+    {
+      "from": "Insulin",
+      "type": "MANAGES",
+      "to": "Gestational Diabetes",
+      "props": {}
+    },
+    {
+      "from": "Empagliflozin",
+      "type": "MANAGES",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "line": "second"
+      }
+    },
+    {
+      "from": "Liraglutide",
+      "type": "MANAGES",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "line": "second"
+      }
+    },
+    {
+      "from": "Gliclazide",
+      "type": "MANAGES",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "line": "second"
+      }
+    },
+    {
+      "from": "Statin",
+      "type": "MITIGATES",
+      "to": "Cardiovascular Disease",
+      "props": {}
+    },
+    {
+      "from": "Statin",
+      "type": "MANAGES",
+      "to": "Dyslipidemia",
+      "props": {}
+    },
+    {
+      "from": "ACE Inhibitor",
+      "type": "MITIGATES",
+      "to": "Diabetic Nephropathy",
+      "props": {}
+    },
+    {
+      "from": "ACE Inhibitor",
+      "type": "MANAGES",
+      "to": "Hypertension",
+      "props": {}
+    },
+    {
+      "from": "Empagliflozin",
+      "type": "MITIGATES",
+      "to": "Diabetic Nephropathy",
+      "props": {}
+    },
+    {
+      "from": "Empagliflozin",
+      "type": "MITIGATES",
+      "to": "Cardiovascular Disease",
+      "props": {}
+    },
+    {
+      "from": "Liraglutide",
+      "type": "MITIGATES",
+      "to": "Obesity",
+      "props": {}
+    },
+    {
+      "from": "Weight Loss",
+      "type": "MITIGATES",
+      "to": "Obesity",
+      "props": {}
+    },
+    {
+      "from": "Weight Loss",
+      "type": "MITIGATES",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "effect": "58% incidence reduction in DPP"
+      }
+    },
+    {
+      "from": "Weight Loss",
+      "type": "MITIGATES",
+      "to": "Prediabetes",
+      "props": {}
+    },
+    {
+      "from": "Regular Exercise",
+      "type": "MITIGATES",
+      "to": "Physical Inactivity",
+      "props": {}
+    },
+    {
+      "from": "Regular Exercise",
+      "type": "MITIGATES",
+      "to": "Insulin Resistance",
+      "props": {}
+    },
+    {
+      "from": "Regular Exercise",
+      "type": "MITIGATES",
+      "to": "Type 2 Diabetes",
+      "props": {}
+    },
+    {
+      "from": "Regular Exercise",
+      "type": "MITIGATES",
+      "to": "Hypertension",
+      "props": {}
+    },
+    {
+      "from": "Mediterranean Diet",
+      "type": "MITIGATES",
+      "to": "Type 2 Diabetes",
+      "props": {}
+    },
+    {
+      "from": "Mediterranean Diet",
+      "type": "MITIGATES",
+      "to": "Cardiovascular Disease",
+      "props": {}
+    },
+    {
+      "from": "Smoking Cessation",
+      "type": "MITIGATES",
+      "to": "Smoking",
+      "props": {}
+    },
+    {
+      "from": "Smoking Cessation",
+      "type": "MITIGATES",
+      "to": "Cardiovascular Disease",
+      "props": {}
+    },
+    {
+      "from": "Reduce Sugar Intake",
+      "type": "MITIGATES",
+      "to": "High Sugar Diet",
+      "props": {}
+    },
+    {
+      "from": "Annual Eye Exam",
+      "type": "DETECTS",
+      "to": "Diabetic Retinopathy",
+      "props": {}
+    },
+    {
+      "from": "Daily Foot Care",
+      "type": "MITIGATES",
+      "to": "Diabetic Foot Ulcer",
+      "props": {}
+    },
+    {
+      "from": "HbA1c",
+      "type": "DIAGNOSES",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "threshold": ">=6.5%"
+      }
+    },
+    {
+      "from": "HbA1c",
+      "type": "DIAGNOSES",
+      "to": "Prediabetes",
+      "props": {
+        "threshold": "5.7-6.4%"
+      }
+    },
+    {
+      "from": "Fasting Plasma Glucose",
+      "type": "DIAGNOSES",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "threshold": ">=126 mg/dL"
+      }
+    },
+    {
+      "from": "Fasting Plasma Glucose",
+      "type": "DIAGNOSES",
+      "to": "Prediabetes",
+      "props": {
+        "threshold": "100-125 mg/dL"
+      }
+    },
+    {
+      "from": "Oral Glucose Tolerance Test",
+      "type": "DIAGNOSES",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "threshold": ">=200 mg/dL"
+      }
+    },
+    {
+      "from": "Oral Glucose Tolerance Test",
+      "type": "DIAGNOSES",
+      "to": "Gestational Diabetes",
+      "props": {}
+    },
+    {
+      "from": "BMI",
+      "type": "INDICATES",
+      "to": "Obesity",
+      "props": {
+        "threshold": ">=30"
+      }
+    },
+    {
+      "from": "BMI",
+      "type": "INDICATES",
+      "to": "Overweight",
+      "props": {
+        "threshold": "25-29.9"
+      }
+    },
+    {
+      "from": "Urine Albumin-to-Creatinine Ratio",
+      "type": "DETECTS",
+      "to": "Diabetic Nephropathy",
+      "props": {}
+    },
+    {
+      "from": "LDL Cholesterol",
+      "type": "ASSOCIATED_WITH",
+      "to": "Dyslipidemia",
+      "props": {}
+    },
+    {
+      "from": "HbA1c Test",
+      "type": "SCREENS_FOR",
+      "to": "Type 2 Diabetes",
+      "props": {}
+    },
+    {
+      "from": "HbA1c Test",
+      "type": "SCREENS_FOR",
+      "to": "Prediabetes",
+      "props": {}
+    },
+    {
+      "from": "Fasting Plasma Glucose Test",
+      "type": "SCREENS_FOR",
+      "to": "Type 2 Diabetes",
+      "props": {}
+    },
+    {
+      "from": "Fasting Plasma Glucose Test",
+      "type": "SCREENS_FOR",
+      "to": "Prediabetes",
+      "props": {}
+    },
+    {
+      "from": "Oral Glucose Tolerance Test (OGTT)",
+      "type": "SCREENS_FOR",
+      "to": "Type 2 Diabetes",
+      "props": {}
+    },
+    {
+      "from": "Oral Glucose Tolerance Test (OGTT)",
+      "type": "SCREENS_FOR",
+      "to": "Prediabetes",
+      "props": {}
+    },
+    {
+      "from": "Oral Glucose Tolerance Test (OGTT)",
+      "type": "SCREENS_FOR",
+      "to": "Gestational Diabetes",
+      "props": {}
+    },
+    {
+      "from": "Random Plasma Glucose Test",
+      "type": "SCREENS_FOR",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "note": "Only with classic hyperglycemia symptoms"
+      }
+    },
+    {
+      "from": "HbA1c Test",
+      "type": "MEASURES",
+      "to": "HbA1c",
+      "props": {}
+    },
+    {
+      "from": "Fasting Plasma Glucose Test",
+      "type": "MEASURES",
+      "to": "Fasting Plasma Glucose",
+      "props": {}
+    },
+    {
+      "from": "Oral Glucose Tolerance Test (OGTT)",
+      "type": "MEASURES",
+      "to": "Oral Glucose Tolerance Test",
+      "props": {}
+    }
   ]
 }

@@ -1,0 +1,35 @@
+:root{--bg:#f5f7fa;--panel:#fff;--text:#1d2530;--muted:#667085;--border:#dde3ea;--accent:#0f766e;--user:#0f766e;--user-text:#fff;--bot:#eef2f6}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1319;--panel:#161d26;--text:#e6ebf1;--muted:#93a0b0;--border:#26313d;--accent:#2dd4bf;--user:#115e59;--user-text:#f0fdfa;--bot:#1e2833}}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--border)}
+h1{font-size:18px;margin:0}h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 8px}
+.health{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.health i{width:9px;height:9px;border-radius:50%;background:#98a2b3}
+.health.ok i{background:#22c55e}.health.down i{background:#ef4444}
+main{flex:1;min-height:0;display:flex;gap:16px;padding:16px 20px}
+aside{width:290px;flex:none;overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:4px 16px 16px}
+aside h2:first-child{margin-top:12px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+input,textarea{width:100%;margin-top:3px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:9px 14px;background:var(--accent);color:#04201d;font:inherit;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+#metrics button{width:100%}
+#chips{display:flex;flex-direction:column;gap:6px}
+#chips button{background:var(--bot);color:var(--text);font-weight:400;text-align:left;border:1px solid var(--border)}
+.chat{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--border);border-radius:12px}
+#messages{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{display:flex;flex-direction:column;max-width:80%}.msg.user{align-self:flex-end;align-items:flex-end}
+.bubble{padding:10px 14px;border-radius:14px;background:var(--bot);overflow-wrap:anywhere}
+.user .bubble{background:var(--user);color:var(--user-text);white-space:pre-wrap}
+.bubble p{margin:0 0 8px}.bubble p:last-child,.bubble ul:last-child{margin-bottom:0}.bubble ul{margin:0 0 8px;padding-left:20px}
+.bubble code{background:rgba(127,127,127,.2);padding:1px 5px;border-radius:4px}
+.error .bubble{border:1px solid #ef4444}
+.meta{margin-top:6px;font-size:12px;color:var(--muted)}
+.meta .tag{display:inline-block;margin:0 4px 4px 0;padding:1px 8px;border:1px solid var(--border);border-radius:999px}
+.meta details{margin-top:2px}.meta pre{max-height:220px;overflow:auto;margin:6px 0 0;padding:8px;background:var(--bg);border-radius:8px;white-space:pre-wrap}
+.typing .bubble{color:var(--muted)}
+#composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border)}
+#composer textarea{margin:0;resize:none;max-height:140px}
+footer{text-align:center;padding:8px;font-size:12px;color:var(--muted)}
+@media (max-width:760px){main{flex-direction:column;overflow:auto}aside{width:auto}.chat{min-height:60vh}.msg{max-width:95%}}

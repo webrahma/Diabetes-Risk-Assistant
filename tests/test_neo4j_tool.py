@@ -89,3 +89,25 @@ def test_seed_is_consistent():
     names = [n["name"] for n in d["nodes"]]
     assert len(names) == len(set(names))
     assert all(r["from"] in names and r["to"] in names for r in d["relationships"])
+
+
+def test_screening_tests_query(patch_driver):
+    session = patch_driver(rows=[{"name": "HbA1c Test", "label": "ScreeningTest", "diabetes_threshold": ">=6.5%"}])
+    res = graph_tool.query_graph("Prediabetes", "screening_tests")
+    assert res["status"] == "success" and res["data"]["results"][0]["name"] == "HbA1c Test"
+    assert "ScreeningTest" in session.run.call_args_list[1].args[0]
+
+
+def test_nine_query_types():
+    assert len(graph_tool._QUERIES) == 9 and "screening_tests" in graph_tool._QUERIES
+
+
+def test_agent_wrapper_shape(patch_driver):
+    patch_driver(rows=[{"name": "Type 2 Diabetes", "label": "Condition", "relationship": "SCREENS_FOR", "outgoing": True}])
+    res = graph_tool.query_diabetes_graph(entity="HbA1c Test")
+    assert res["status"] == "ok" and res["relations"][0]["type"] == "SCREENS_FOR"
+
+
+def test_agent_wrapper_error(patch_driver):
+    patch_driver(exists=[])
+    assert graph_tool.query_diabetes_graph("nope")["status"] == "error"
