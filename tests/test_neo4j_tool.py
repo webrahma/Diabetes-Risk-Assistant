@@ -111,3 +111,45 @@ def test_agent_wrapper_shape(patch_driver):
 def test_agent_wrapper_error(patch_driver):
     patch_driver(exists=[])
     assert graph_tool.query_diabetes_graph("nope")["status"] == "error"
+
+
+def _seed():
+    import json
+    from pathlib import Path
+    return json.loads((Path(__file__).parent.parent / "data" / "graph_seed.json").read_text(encoding="utf-8"))
+
+
+def test_every_record_has_source():
+    d = _seed()
+    for rec in d["nodes"]:
+        assert rec["props"].get("source_url", "").startswith("https://"), rec["name"]
+    for r in d["relationships"]:
+        assert {"source_name", "source_url", "source_title"} <= set(r["props"]), r
+    assert not {"Medication", "Complication"} & {n["label"] for n in d["nodes"]}
+
+
+def test_every_query_returns_source_fields():
+    for q in graph_tool._QUERIES.values():
+        assert "source_url" in q
+
+
+def test_agent_wrapper_includes_source(patch_driver):
+    patch_driver(rows=[{"name": "X", "label": "Condition", "relationship": "SCREENS_FOR", "outgoing": True,
+                        "source_url": "https://example.org"}])
+    assert graph_tool.query_diabetes_graph("HbA1c Test")["relations"][0]["source_url"] == "https://example.org"
+
+
+def test_symptom_and_prevention_wording():
+    d = _seed()
+    for r in d["relationships"]:
+        q = r["props"].get("qualification", "")
+        if r["type"] == "INDICATES" and r["to"] == "Type 2 Diabetes":
+            assert "hyperglycemia" in q and "not specific" in q and "not diagnostic" in q
+        if r["type"] == "MITIGATES":
+            assert "prevented or delayed" in q and "not treating existing diabetes" in q
+
+
+def test_agent_wrapper_includes_qualification(patch_driver):
+    patch_driver(rows=[{"name": "Increased Thirst", "label": "Symptom", "relationship": "INDICATES",
+                        "outgoing": False, "qualification": "not diagnostic"}])
+    assert graph_tool.query_diabetes_graph("Type 2 Diabetes")["relations"][0]["qualification"] == "not diagnostic"

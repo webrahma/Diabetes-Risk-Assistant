@@ -11,30 +11,34 @@ logger = logging.getLogger(__name__)
 # Cypher cannot parameterize labels/rel types, so every query is a fixed string
 # chosen from this whitelist; user input only ever travels as $name.
 _MATCH = "MATCH (e) WHERE toLower(e.name) = $name "
+# Source attribution of the relationship, appended to every result row.
+_SRC = ", r.source_name AS source_name, r.source_url AS source_url, r.source_title AS source_title"
 _QUERIES = {
     "risk_factors": _MATCH + "MATCH (n)-[r:INCREASES_RISK_OF]->(e) "
-        "RETURN n.name AS name, labels(n)[0] AS label, r.strength AS strength",
-    "complications": _MATCH + "MATCH (e)-[:CAUSES|INCREASES_RISK_OF]->(n:Complication) "
-        "RETURN n.name AS name, labels(n)[0] AS label, n.description AS description",
-    "symptoms": _MATCH + "MATCH (n:Symptom)-[:INDICATES]->(e) "
-        "RETURN n.name AS name, labels(n)[0] AS label, n.description AS description",
+        "RETURN n.name AS name, labels(n)[0] AS label, r.strength AS strength, r.qualification AS qualification" + _SRC,
+    "complications": _MATCH + "MATCH (e)-[r:CAUSES|INCREASES_RISK_OF]->(n:Complication) "
+        "RETURN n.name AS name, labels(n)[0] AS label, n.description AS description" + _SRC,
+    "symptoms": _MATCH + "MATCH (n:Symptom)-[r:INDICATES]->(e) "
+        "RETURN n.name AS name, labels(n)[0] AS label, n.description AS description, r.qualification AS qualification" + _SRC,
     "medications": _MATCH + "MATCH (n:Medication)-[r:MANAGES|MITIGATES]->(e) "
-        "RETURN n.name AS name, labels(n)[0] AS label, n.drug_class AS drug_class, r.line AS line",
-    "lifestyle": _MATCH + "MATCH (n:LifestyleIntervention)-[:MITIGATES]->(e) "
-        "RETURN n.name AS name, labels(n)[0] AS label, n.description AS description",
+        "RETURN n.name AS name, labels(n)[0] AS label, n.drug_class AS drug_class, r.line AS line" + _SRC,
+    "lifestyle": _MATCH + "MATCH (n:LifestyleIntervention)-[r:MITIGATES]->(e) "
+        "RETURN n.name AS name, labels(n)[0] AS label, n.description AS description, r.qualification AS qualification" + _SRC,
     "biomarkers": _MATCH + "MATCH (n:Biomarker)-[r:DIAGNOSES|INDICATES|DETECTS]->(e) "
-        "RETURN n.name AS name, labels(n)[0] AS label, n.unit AS unit, r.threshold AS threshold",
-    "screening_tests": _MATCH + "MATCH (n:ScreeningTest)-[:SCREENS_FOR|MEASURES]->(e) "
-        "RETURN DISTINCT n.name AS name, labels(n)[0] AS label, n.normal_range AS normal_range, "
+        "RETURN n.name AS name, labels(n)[0] AS label, n.unit AS unit, r.threshold AS threshold, "
+        "r.confirmation AS confirmation" + _SRC,
+    "screening_tests": _MATCH + "MATCH (n:ScreeningTest)-[r:SCREENS_FOR|MEASURES]->(e) "
+        "RETURN n.name AS name, labels(n)[0] AS label, n.normal_range AS normal_range, "
         "n.prediabetes_range AS prediabetes_range, n.diabetes_threshold AS diabetes_threshold, "
-        "n.fasting_required AS fasting_required",
+        "n.fasting_required AS fasting_required, r.role AS role" + _SRC,
     "related": _MATCH + "MATCH (e)-[r]-(n) "
         "RETURN n.name AS name, labels(n)[0] AS label, type(r) AS relationship, "
-        "startNode(r) = e AS outgoing",
-    # Two-hop paths, e.g. Physical Inactivity -> Obesity -> Type 2 Diabetes.
+        "startNode(r) = e AS outgoing, r.qualification AS qualification" + _SRC,
+    # Two-hop paths, e.g. Overweight or Obesity -> Prediabetes -> Type 2 Diabetes.
     "multi_hop": _MATCH + "MATCH p = (e)-[*1..2]-(n) WHERE n <> e "
         "RETURN n.name AS name, labels(n)[0] AS label, "
-        "[x IN nodes(p) | x.name] AS path, [r IN relationships(p) | type(r)] AS relationships "
+        "[x IN nodes(p) | x.name] AS path, [r IN relationships(p) | type(r)] AS relationships, "
+        "[r IN relationships(p) | r.source_url] AS source_urls "
         "LIMIT 25",
 }
 _EXISTS = "MATCH (e) WHERE toLower(e.name) = $name RETURN e.name AS name, labels(e)[0] AS label LIMIT 1"
@@ -106,7 +110,9 @@ def query_diabetes_graph(entity: str) -> dict:
     d = res["data"]
     relations = [
         {"type": r["relationship"], "target": r["name"], "target_type": r["label"],
-         "direction": "outgoing" if r["outgoing"] else "incoming"}
+         "direction": "outgoing" if r["outgoing"] else "incoming",
+          "source_name": r.get("source_name"), "source_url": r.get("source_url"),
+          "source_title": r.get("source_title"), "qualification": r.get("qualification")}
         for r in d["results"]
     ]
     return {"status": "ok", "source": "neo4j", "entity": d["entity"],

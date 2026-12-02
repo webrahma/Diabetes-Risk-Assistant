@@ -18,6 +18,13 @@ SEED = ROOT / "data" / "graph_seed.json"
 IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
 
+def prune_unsourced(session) -> None:
+    """Remove records without source_url (the old unsourced seed data)."""
+    session.run("MATCH ()-[r]->() WHERE r.source_url IS NULL DELETE r")
+    session.run("MATCH (n) WHERE n.source_url IS NULL DETACH DELETE n")
+    log.info("Pruned relationships and nodes without source_url")
+
+
 def load_graph(session, data: dict) -> None:
     labels = sorted({n["label"] for n in data["nodes"]})
     for label in labels:
@@ -28,7 +35,7 @@ def load_graph(session, data: dict) -> None:
         )
     for n in data["nodes"]:
         session.run(
-            f"MERGE (n:{n['label']} {{name: $name}}) SET n += $props",
+            f"MERGE (n:{n['label']} {{name: $name}}) SET n = $props, n.name = $name",
             name=n["name"], props=n.get("props", {}),
         )
     # Names are unique across labels in the seed, so matching on name alone is safe.
@@ -36,7 +43,7 @@ def load_graph(session, data: dict) -> None:
         assert IDENT.match(r["type"]), f"bad relationship type {r['type']!r}"
         session.run(
             f"MATCH (a {{name: $a}}), (b {{name: $b}}) "
-            f"MERGE (a)-[r:{r['type']}]->(b) SET r += $props",
+            f"MERGE (a)-[r:{r['type']}]->(b) SET r = $props",
             a=r["from"], b=r["to"], props=r.get("props", {}),
         )
     log.info("Loaded %d nodes, %d relationships", len(data["nodes"]), len(data["relationships"]))
@@ -54,6 +61,8 @@ def main() -> int:
             driver.verify_connectivity()
             with driver.session() as session:
                 load_graph(session, data)
+                if "--prune" in sys.argv:
+                    prune_unsourced(session)
     except AuthError:
         log.error("Authentication failed: check NEO4J_USER / NEO4J_PASSWORD")
         return 1

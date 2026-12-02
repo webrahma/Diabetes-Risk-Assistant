@@ -1,358 +1,263 @@
 {
+  "_comment": "Sources: CDC and NIDDK pages listed in Source nodes. Every node and relationship carries source_name/source_url/source_title.",
   "nodes": [
     {
       "label": "Condition",
       "name": "Type 2 Diabetes",
       "props": {
-        "description": "Chronic insulin resistance with relative insulin deficiency",
-        "diagnostic_hba1c_pct": 6.5
+        "symptom_note": "Symptoms often develop over several years and can go unnoticed; sometimes there are no noticeable symptoms.",
+        "prevention_note": "Can be prevented or delayed with lifestyle changes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "source_title": "Type 2 Diabetes | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "Condition",
       "name": "Prediabetes",
       "props": {
-        "description": "Elevated glucose below the diabetes threshold",
-        "hba1c_range": "5.7-6.4%"
+        "note": "Can be reversed to prevent or delay type 2 diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "Condition",
       "name": "Type 1 Diabetes",
       "props": {
-        "description": "Autoimmune destruction of pancreatic beta cells"
+        "note": "Usually develops in children, teens, or young adults. CDC states no one knows how to prevent type 1 diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "Condition",
       "name": "Gestational Diabetes",
       "props": {
-        "description": "Glucose intolerance first recognised during pregnancy"
-      }
-    },
-    {
-      "label": "Condition",
-      "name": "Metabolic Syndrome",
-      "props": {
-        "description": "Cluster of obesity, hypertension, dyslipidemia and hyperglycemia"
-      }
-    },
-    {
-      "label": "Condition",
-      "name": "Insulin Resistance",
-      "props": {
-        "description": "Reduced tissue response to insulin"
+        "note": "NIDDK: pregnant women should be tested for gestational diabetes between 24 and 28 weeks.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+        "source_title": "Diabetes Tests & Diagnosis - NIDDK",
+        "source_reviewed": "2022-07",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "RiskFactor",
-      "name": "Obesity",
+      "name": "Overweight or Obesity",
       "props": {
-        "description": "BMI of 30 or more",
-        "modifiable": true
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "RiskFactor",
-      "name": "Overweight",
+      "name": "Age 45 or Older",
       "props": {
-        "description": "BMI 25-29.9",
-        "modifiable": true
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "RiskFactor",
-      "name": "Family History of Diabetes",
+      "name": "Family History of Type 2 Diabetes",
       "props": {
-        "description": "First-degree relative with diabetes",
-        "modifiable": false
+        "description": "Parent, brother, or sister with type 2 diabetes",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "RiskFactor",
-      "name": "Hypertension",
+      "name": "Family History of Type 1 Diabetes",
       "props": {
-        "description": "Blood pressure of 130/80 mmHg or more",
-        "modifiable": true
+        "description": "Parent, brother, or sister with type 1 diabetes",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "RiskFactor",
-      "name": "Physical Inactivity",
+      "name": "Child, Teen or Young Adult Age",
       "props": {
-        "description": "Less than 150 minutes of moderate activity per week",
-        "modifiable": true
+        "description": "Type 1 diabetes usually develops in children, teens, or young adults",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "RiskFactor",
-      "name": "Age Over 45",
+      "name": "Physical Activity Fewer Than 3 Times a Week",
       "props": {
-        "description": "Risk rises with age",
-        "modifiable": false
-      }
-    },
-    {
-      "label": "RiskFactor",
-      "name": "Smoking",
-      "props": {
-        "description": "Tobacco use impairs insulin sensitivity",
-        "modifiable": true
-      }
-    },
-    {
-      "label": "RiskFactor",
-      "name": "High Sugar Diet",
-      "props": {
-        "description": "Frequent intake of sugar-sweetened foods and drinks",
-        "modifiable": true
-      }
-    },
-    {
-      "label": "RiskFactor",
-      "name": "Polycystic Ovary Syndrome",
-      "props": {
-        "description": "Hormonal disorder linked to insulin resistance",
-        "modifiable": false
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "RiskFactor",
       "name": "History of Gestational Diabetes",
       "props": {
-        "description": "Prior gestational diabetes",
-        "modifiable": false
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "RiskFactor",
-      "name": "Dyslipidemia",
+      "name": "Birth of a Baby Over 9 Pounds",
       "props": {
-        "description": "High triglycerides and low HDL cholesterol",
-        "modifiable": true
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "label": "RiskFactor",
+      "name": "Non-Alcoholic Fatty Liver Disease",
+      "props": {
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "label": "RiskFactor",
+      "name": "Higher-Risk Race or Ethnicity Groups",
+      "props": {
+        "note": "CDC lists these groups as having a higher risk. This is a population-level association, not a cause and not a diagnosis for any individual.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "label": "RiskFactor",
+      "name": "Age Over 25",
+      "props": {
+        "description": "Listed by CDC as a gestational diabetes risk factor only",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "label": "RiskFactor",
+      "name": "Polycystic Ovary Syndrome",
+      "props": {
+        "description": "Listed by CDC as a gestational diabetes risk factor only",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "Symptom",
-      "name": "Polyuria",
+      "name": "Increased Urination",
       "props": {
-        "description": "Frequent urination"
+        "description": "Possible symptom of hyperglycemia (high blood glucose); not specific to type 2 diabetes",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "Symptom",
-      "name": "Polydipsia",
+      "name": "Increased Thirst",
       "props": {
-        "description": "Excessive thirst"
-      }
-    },
-    {
-      "label": "Symptom",
-      "name": "Polyphagia",
-      "props": {
-        "description": "Excessive hunger"
-      }
-    },
-    {
-      "label": "Symptom",
-      "name": "Fatigue",
-      "props": {
-        "description": "Persistent tiredness"
-      }
-    },
-    {
-      "label": "Symptom",
-      "name": "Blurred Vision",
-      "props": {
-        "description": "Fluctuating focus due to lens swelling"
+        "description": "Possible symptom of hyperglycemia (high blood glucose); not specific to type 2 diabetes",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "Symptom",
       "name": "Unexplained Weight Loss",
       "props": {
-        "description": "Weight loss without dieting"
-      }
-    },
-    {
-      "label": "Symptom",
-      "name": "Slow Wound Healing",
-      "props": {
-        "description": "Cuts and sores heal slowly"
-      }
-    },
-    {
-      "label": "Symptom",
-      "name": "Acanthosis Nigricans",
-      "props": {
-        "description": "Dark velvety skin patches, a sign of insulin resistance"
-      }
-    },
-    {
-      "label": "Complication",
-      "name": "Diabetic Retinopathy",
-      "props": {
-        "description": "Damage to retinal blood vessels",
-        "system": "eye"
-      }
-    },
-    {
-      "label": "Complication",
-      "name": "Diabetic Nephropathy",
-      "props": {
-        "description": "Kidney damage from chronic hyperglycemia",
-        "system": "kidney"
-      }
-    },
-    {
-      "label": "Complication",
-      "name": "Diabetic Neuropathy",
-      "props": {
-        "description": "Nerve damage, usually in feet and hands",
-        "system": "nerve"
-      }
-    },
-    {
-      "label": "Complication",
-      "name": "Cardiovascular Disease",
-      "props": {
-        "description": "Heart attack and stroke risk",
-        "system": "cardiovascular"
-      }
-    },
-    {
-      "label": "Complication",
-      "name": "Diabetic Foot Ulcer",
-      "props": {
-        "description": "Non-healing foot wounds",
-        "system": "foot"
-      }
-    },
-    {
-      "label": "Complication",
-      "name": "Diabetic Ketoacidosis",
-      "props": {
-        "description": "Acute life-threatening insulin deficiency state",
-        "system": "metabolic"
-      }
-    },
-    {
-      "label": "Medication",
-      "name": "Metformin",
-      "props": {
-        "drug_class": "Biguanide",
-        "first_line": true,
-        "note": "Reduces hepatic glucose output"
-      }
-    },
-    {
-      "label": "Medication",
-      "name": "Insulin",
-      "props": {
-        "drug_class": "Hormone",
-        "first_line": false,
-        "note": "Required in type 1 diabetes"
-      }
-    },
-    {
-      "label": "Medication",
-      "name": "Empagliflozin",
-      "props": {
-        "drug_class": "SGLT2 inhibitor",
-        "first_line": false,
-        "note": "Cardio-renal benefit"
-      }
-    },
-    {
-      "label": "Medication",
-      "name": "Liraglutide",
-      "props": {
-        "drug_class": "GLP-1 receptor agonist",
-        "first_line": false,
-        "note": "Promotes weight loss"
-      }
-    },
-    {
-      "label": "Medication",
-      "name": "Gliclazide",
-      "props": {
-        "drug_class": "Sulfonylurea",
-        "first_line": false,
-        "note": "Hypoglycemia risk"
-      }
-    },
-    {
-      "label": "Medication",
-      "name": "Statin",
-      "props": {
-        "drug_class": "HMG-CoA reductase inhibitor",
-        "first_line": false,
-        "note": "Lowers cardiovascular risk"
-      }
-    },
-    {
-      "label": "Medication",
-      "name": "ACE Inhibitor",
-      "props": {
-        "drug_class": "Antihypertensive",
-        "first_line": false,
-        "note": "Protects kidneys"
+        "description": "Possible symptom of hyperglycemia (high blood glucose); not specific to type 2 diabetes",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "LifestyleIntervention",
       "name": "Weight Loss",
       "props": {
-        "description": "5-7% body weight reduction",
-        "evidence": "Diabetes Prevention Program"
+        "description": "Losing weight if you have overweight, to help prevent or delay type 2 diabetes (prevention, not treatment of existing diabetes)",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "source_title": "Type 2 Diabetes | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "LifestyleIntervention",
-      "name": "Regular Exercise",
+      "name": "Healthy Diet",
       "props": {
-        "description": "150 minutes per week of moderate activity",
-        "evidence": "ADA guidelines"
+        "description": "Eating a healthy diet, to help prevent or delay type 2 diabetes (prevention, not treatment of existing diabetes)",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "source_title": "Type 2 Diabetes | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "LifestyleIntervention",
-      "name": "Mediterranean Diet",
+      "name": "Regular Physical Activity",
       "props": {
-        "description": "Vegetables, whole grains, olive oil, fish",
-        "evidence": "PREDIMED"
-      }
-    },
-    {
-      "label": "LifestyleIntervention",
-      "name": "Smoking Cessation",
-      "props": {
-        "description": "Quit tobacco use",
-        "evidence": "ADA guidelines"
-      }
-    },
-    {
-      "label": "LifestyleIntervention",
-      "name": "Reduce Sugar Intake",
-      "props": {
-        "description": "Avoid sugar-sweetened beverages",
-        "evidence": "WHO guidance"
-      }
-    },
-    {
-      "label": "LifestyleIntervention",
-      "name": "Annual Eye Exam",
-      "props": {
-        "description": "Dilated retinal screening",
-        "evidence": "ADA guidelines"
-      }
-    },
-    {
-      "label": "LifestyleIntervention",
-      "name": "Daily Foot Care",
-      "props": {
-        "description": "Daily foot inspection and proper footwear",
-        "evidence": "ADA guidelines"
+        "description": "Getting regular physical activity, to help prevent or delay type 2 diabetes (prevention, not treatment of existing diabetes)",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "source_title": "Type 2 Diabetes | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
@@ -360,9 +265,12 @@
       "name": "HbA1c",
       "props": {
         "unit": "%",
-        "normal": "<5.7",
-        "prediabetes": "5.7-6.4",
-        "diabetes": ">=6.5"
+        "description": "Average blood glucose level over the past 3 months",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test/",
+        "source_title": "The A1C Test & Diabetes - NIDDK",
+        "source_reviewed": "2018-04",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
@@ -370,184 +278,306 @@
       "name": "Fasting Plasma Glucose",
       "props": {
         "unit": "mg/dL",
-        "normal": "<100",
-        "prediabetes": "100-125",
-        "diabetes": ">=126"
+        "description": "Single-point glucose after fasting at least 8 hours",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+        "source_title": "Diabetes Tests & Diagnosis - NIDDK",
+        "source_reviewed": "2022-07",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "Biomarker",
-      "name": "Oral Glucose Tolerance Test",
+      "name": "2-Hour Plasma Glucose (OGTT)",
       "props": {
         "unit": "mg/dL",
-        "normal": "<140",
-        "prediabetes": "140-199",
-        "diabetes": ">=200"
+        "description": "Glucose 2 hours after a sugary drink in an oral glucose tolerance test",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+        "source_title": "Diabetes Tests & Diagnosis - NIDDK",
+        "source_reviewed": "2022-07",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "Biomarker",
-      "name": "BMI",
-      "props": {
-        "unit": "kg/m2",
-        "normal": "18.5-24.9",
-        "overweight": "25-29.9",
-        "obese": ">=30"
-      }
-    },
-    {
-      "label": "Biomarker",
-      "name": "Urine Albumin-to-Creatinine Ratio",
-      "props": {
-        "unit": "mg/g",
-        "normal": "<30",
-        "abnormal": ">=30"
-      }
-    },
-    {
-      "label": "Biomarker",
-      "name": "LDL Cholesterol",
+      "name": "Random Plasma Glucose",
       "props": {
         "unit": "mg/dL",
-        "target": "<100"
+        "description": "Glucose at any time of day",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "ScreeningTest",
       "name": "HbA1c Test",
       "props": {
-        "normal_range": "<5.7%",
-        "prediabetes_range": "5.7-6.4%",
-        "diabetes_threshold": ">=6.5%",
-        "unit": "%",
+        "normal_range": "Below 5.7%",
+        "prediabetes_range": "5.7%-6.4%",
+        "diabetes_threshold": "6.5% or higher",
         "fasting_required": false,
-        "description": "Average blood glucose over the past 2-3 months"
+        "note": "Diagnosis needs an NGSP-certified lab test; point-of-care results should not be used. NIDDK says A1C is not for diagnosing type 1 or gestational diabetes.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test/",
+        "source_title": "The A1C Test & Diabetes - NIDDK",
+        "source_reviewed": "2018-04",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "ScreeningTest",
       "name": "Fasting Plasma Glucose Test",
       "props": {
-        "normal_range": "<100 mg/dL",
+        "normal_range": "99 mg/dL or below",
         "prediabetes_range": "100-125 mg/dL",
-        "diabetes_threshold": ">=126 mg/dL",
-        "unit": "mg/dL",
+        "diabetes_threshold": "126 mg/dL or higher",
         "fasting_required": true,
-        "description": "Glucose after at least 8 hours without food"
+        "note": "Fast at least 8 hours",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+        "source_title": "Diabetes Tests & Diagnosis - NIDDK",
+        "source_reviewed": "2022-07",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "ScreeningTest",
       "name": "Oral Glucose Tolerance Test (OGTT)",
       "props": {
-        "normal_range": "<140 mg/dL at 2h",
-        "prediabetes_range": "140-199 mg/dL at 2h",
-        "diabetes_threshold": ">=200 mg/dL at 2h",
-        "unit": "mg/dL",
+        "normal_range": "139 mg/dL or below at 2 hours",
+        "prediabetes_range": "140-199 mg/dL at 2 hours",
+        "diabetes_threshold": "200 mg/dL or higher at 2 hours",
         "fasting_required": true,
-        "description": "Glucose 2 hours after a 75 g glucose load"
+        "note": "Pregnancy cutoffs differ from this table",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+        "source_title": "Diabetes Tests & Diagnosis - NIDDK",
+        "source_reviewed": "2022-07",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "label": "ScreeningTest",
       "name": "Random Plasma Glucose Test",
       "props": {
-        "normal_range": "n/a",
-        "prediabetes_range": "n/a",
-        "diabetes_threshold": ">=200 mg/dL with classic symptoms",
-        "unit": "mg/dL",
+        "diabetes_threshold": "200 mg/dL or higher",
         "fasting_required": false,
-        "description": "Glucose at any time of day; diagnostic only with symptoms"
+        "note": "Used only with classic symptoms of hyperglycemia; not recommended for screening",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "label": "ScreeningTest",
+      "name": "Glucose Challenge Test",
+      "props": {
+        "fasting_required": false,
+        "note": "Pregnancy test 1 hour after a sweet drink, no fasting. A level of 135-140 mg/dL or higher means you may need to return for an OGTT.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+        "source_title": "Diabetes Tests & Diagnosis - NIDDK",
+        "source_reviewed": "2022-07",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "label": "Organization",
+      "name": "CDC",
+      "props": {
+        "url": "https://www.cdc.gov/diabetes/",
+        "source_url": "https://www.cdc.gov/diabetes/",
+        "source_name": "CDC",
+        "source_title": "CDC website",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "label": "Organization",
+      "name": "NIDDK",
+      "props": {
+        "url": "https://www.niddk.nih.gov/",
+        "source_url": "https://www.niddk.nih.gov/",
+        "source_name": "NIDDK",
+        "source_title": "NIDDK website",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "label": "Source",
+      "name": "Type 2 Diabetes | Diabetes | CDC",
+      "props": {
+        "url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "organization": "CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03",
+        "source_url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "source_name": "CDC",
+        "source_title": "Type 2 Diabetes | Diabetes | CDC"
+      }
+    },
+    {
+      "label": "Source",
+      "name": "Diabetes Risk Factors | Diabetes | CDC",
+      "props": {
+        "url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "organization": "CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_name": "CDC",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC"
+      }
+    },
+    {
+      "label": "Source",
+      "name": "Diabetes Tests & Diagnosis - NIDDK",
+      "props": {
+        "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+        "organization": "NIDDK",
+        "source_reviewed": "2022-07",
+        "retrieved_on": "2026-12-03",
+        "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+        "source_name": "NIDDK",
+        "source_title": "Diabetes Tests & Diagnosis - NIDDK"
+      }
+    },
+    {
+      "label": "Source",
+      "name": "Diabetes & Prediabetes Tests - NIDDK",
+      "props": {
+        "url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "organization": "NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_name": "NIDDK",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK"
+      }
+    },
+    {
+      "label": "Source",
+      "name": "The A1C Test & Diabetes - NIDDK",
+      "props": {
+        "url": "https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test/",
+        "organization": "NIDDK",
+        "source_reviewed": "2018-04",
+        "retrieved_on": "2026-12-03",
+        "source_url": "https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test/",
+        "source_name": "NIDDK",
+        "source_title": "The A1C Test & Diabetes - NIDDK"
       }
     }
   ],
   "relationships": [
     {
-      "from": "Obesity",
+      "from": "Overweight or Obesity",
       "type": "INCREASES_RISK_OF",
       "to": "Type 2 Diabetes",
       "props": {
-        "strength": "high"
+        "qualification": "Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "source_title": "Type 2 Diabetes | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
-      "from": "Overweight",
+      "from": "Overweight or Obesity",
+      "type": "INCREASES_RISK_OF",
+      "to": "Prediabetes",
+      "props": {
+        "qualification": "CDC states prediabetes and type 2 diabetes share almost all of the same risk factors. Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Age 45 or Older",
       "type": "INCREASES_RISK_OF",
       "to": "Type 2 Diabetes",
       "props": {
-        "strength": "moderate"
+        "qualification": "Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "source_title": "Type 2 Diabetes | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
-      "from": "Family History of Diabetes",
+      "from": "Age 45 or Older",
+      "type": "INCREASES_RISK_OF",
+      "to": "Prediabetes",
+      "props": {
+        "qualification": "CDC states prediabetes and type 2 diabetes share almost all of the same risk factors. Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Family History of Type 2 Diabetes",
       "type": "INCREASES_RISK_OF",
       "to": "Type 2 Diabetes",
       "props": {
-        "strength": "high"
+        "qualification": "Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "source_title": "Type 2 Diabetes | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
-      "from": "Family History of Diabetes",
+      "from": "Family History of Type 2 Diabetes",
       "type": "INCREASES_RISK_OF",
-      "to": "Type 1 Diabetes",
+      "to": "Prediabetes",
       "props": {
-        "strength": "moderate"
+        "qualification": "CDC states prediabetes and type 2 diabetes share almost all of the same risk factors. Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
-      "from": "Hypertension",
-      "type": "INCREASES_RISK_OF",
-      "to": "Type 2 Diabetes",
-      "props": {
-        "strength": "moderate"
-      }
-    },
-    {
-      "from": "Physical Inactivity",
-      "type": "INCREASES_RISK_OF",
-      "to": "Type 2 Diabetes",
-      "props": {
-        "strength": "moderate"
-      }
-    },
-    {
-      "from": "Age Over 45",
+      "from": "Physical Activity Fewer Than 3 Times a Week",
       "type": "INCREASES_RISK_OF",
       "to": "Type 2 Diabetes",
       "props": {
-        "strength": "moderate"
+        "qualification": "Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "source_title": "Type 2 Diabetes | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
-      "from": "Smoking",
+      "from": "Physical Activity Fewer Than 3 Times a Week",
       "type": "INCREASES_RISK_OF",
-      "to": "Type 2 Diabetes",
+      "to": "Prediabetes",
       "props": {
-        "strength": "moderate"
-      }
-    },
-    {
-      "from": "High Sugar Diet",
-      "type": "INCREASES_RISK_OF",
-      "to": "Type 2 Diabetes",
-      "props": {
-        "strength": "moderate"
-      }
-    },
-    {
-      "from": "Polycystic Ovary Syndrome",
-      "type": "INCREASES_RISK_OF",
-      "to": "Type 2 Diabetes",
-      "props": {
-        "strength": "moderate"
-      }
-    },
-    {
-      "from": "Dyslipidemia",
-      "type": "INCREASES_RISK_OF",
-      "to": "Type 2 Diabetes",
-      "props": {
-        "strength": "moderate"
+        "qualification": "CDC states prediabetes and type 2 diabetes share almost all of the same risk factors. Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
@@ -555,386 +585,340 @@
       "type": "INCREASES_RISK_OF",
       "to": "Type 2 Diabetes",
       "props": {
-        "strength": "high"
+        "qualification": "Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "source_title": "Type 2 Diabetes | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
-      "from": "Obesity",
+      "from": "History of Gestational Diabetes",
       "type": "INCREASES_RISK_OF",
-      "to": "Insulin Resistance",
+      "to": "Prediabetes",
       "props": {
-        "strength": "high"
+        "qualification": "CDC states prediabetes and type 2 diabetes share almost all of the same risk factors. Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
-      "from": "Obesity",
-      "type": "INCREASES_RISK_OF",
-      "to": "Hypertension",
-      "props": {
-        "strength": "moderate"
-      }
-    },
-    {
-      "from": "Physical Inactivity",
-      "type": "INCREASES_RISK_OF",
-      "to": "Obesity",
-      "props": {
-        "strength": "moderate"
-      }
-    },
-    {
-      "from": "High Sugar Diet",
-      "type": "INCREASES_RISK_OF",
-      "to": "Obesity",
-      "props": {
-        "strength": "moderate"
-      }
-    },
-    {
-      "from": "Insulin Resistance",
+      "from": "Birth of a Baby Over 9 Pounds",
       "type": "INCREASES_RISK_OF",
       "to": "Type 2 Diabetes",
       "props": {
-        "strength": "high"
+        "qualification": "Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "source_title": "Type 2 Diabetes | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
-      "from": "Insulin Resistance",
-      "type": "ASSOCIATED_WITH",
-      "to": "Metabolic Syndrome",
-      "props": {}
+      "from": "Birth of a Baby Over 9 Pounds",
+      "type": "INCREASES_RISK_OF",
+      "to": "Prediabetes",
+      "props": {
+        "qualification": "CDC states prediabetes and type 2 diabetes share almost all of the same risk factors. Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Non-Alcoholic Fatty Liver Disease",
+      "type": "INCREASES_RISK_OF",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "qualification": "CDC says people with NAFLD 'may also be at risk'. Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "source_title": "Type 2 Diabetes | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Non-Alcoholic Fatty Liver Disease",
+      "type": "INCREASES_RISK_OF",
+      "to": "Prediabetes",
+      "props": {
+        "qualification": "CDC states prediabetes and type 2 diabetes share almost all of the same risk factors. Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Higher-Risk Race or Ethnicity Groups",
+      "type": "INCREASES_RISK_OF",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "groups": "African American, Hispanic or Latino, American Indian, or Alaska Native. CDC says some Pacific Islander and Asian American people also have a higher risk.",
+        "qualification": "Population-level association, not a cause. Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "source_title": "Type 2 Diabetes | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Higher-Risk Race or Ethnicity Groups",
+      "type": "INCREASES_RISK_OF",
+      "to": "Prediabetes",
+      "props": {
+        "groups": "African American, Hispanic or Latino, American Indian, or Alaska Native. CDC says some Pacific Islander and Asian American people also have a higher risk.",
+        "qualification": "Population-level association, not a cause. CDC states prediabetes and type 2 diabetes share almost all of the same risk factors. Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Higher-Risk Race or Ethnicity Groups",
+      "type": "INCREASES_RISK_OF",
+      "to": "Gestational Diabetes",
+      "props": {
+        "groups": "African American, Hispanic or Latino, American Indian, Alaska Native, Native Hawaiian, or Pacific Islander",
+        "qualification": "Population-level association, not a cause. Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Overweight or Obesity",
+      "type": "INCREASES_RISK_OF",
+      "to": "Gestational Diabetes",
+      "props": {
+        "qualification": "Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Family History of Type 2 Diabetes",
+      "type": "INCREASES_RISK_OF",
+      "to": "Gestational Diabetes",
+      "props": {
+        "qualification": "Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "History of Gestational Diabetes",
+      "type": "INCREASES_RISK_OF",
+      "to": "Gestational Diabetes",
+      "props": {
+        "qualification": "Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Birth of a Baby Over 9 Pounds",
+      "type": "INCREASES_RISK_OF",
+      "to": "Gestational Diabetes",
+      "props": {
+        "qualification": "Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Age Over 25",
+      "type": "INCREASES_RISK_OF",
+      "to": "Gestational Diabetes",
+      "props": {
+        "qualification": "Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Polycystic Ovary Syndrome",
+      "type": "INCREASES_RISK_OF",
+      "to": "Gestational Diabetes",
+      "props": {
+        "qualification": "Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Family History of Type 1 Diabetes",
+      "type": "INCREASES_RISK_OF",
+      "to": "Type 1 Diabetes",
+      "props": {
+        "qualification": "Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Child, Teen or Young Adult Age",
+      "type": "INCREASES_RISK_OF",
+      "to": "Type 1 Diabetes",
+      "props": {
+        "qualification": "Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
     },
     {
       "from": "Prediabetes",
       "type": "INCREASES_RISK_OF",
       "to": "Type 2 Diabetes",
       "props": {
-        "strength": "high",
-        "note": "5-10% per year progress"
+        "qualification": "CDC lists having prediabetes as a risk factor for type 2 diabetes. Risk factor only: it does not mean the person has or will develop diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "source_title": "Type 2 Diabetes | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
-      "from": "Gestational Diabetes",
-      "type": "INCREASES_RISK_OF",
+      "from": "Increased Urination",
+      "type": "INDICATES",
       "to": "Type 2 Diabetes",
       "props": {
-        "strength": "high"
+        "qualification": "Possible symptom of hyperglycemia (high blood glucose), as described by NIDDK. It is not specific evidence of type 2 diabetes and is not diagnostic; diagnosis requires blood tests. CDC notes type 2 diabetes often has no noticeable symptoms.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
-      "from": "Polyuria",
+      "from": "Increased Thirst",
       "type": "INDICATES",
       "to": "Type 2 Diabetes",
-      "props": {}
-    },
-    {
-      "from": "Polydipsia",
-      "type": "INDICATES",
-      "to": "Type 2 Diabetes",
-      "props": {}
-    },
-    {
-      "from": "Polyphagia",
-      "type": "INDICATES",
-      "to": "Type 2 Diabetes",
-      "props": {}
-    },
-    {
-      "from": "Fatigue",
-      "type": "INDICATES",
-      "to": "Type 2 Diabetes",
-      "props": {}
-    },
-    {
-      "from": "Blurred Vision",
-      "type": "INDICATES",
-      "to": "Type 2 Diabetes",
-      "props": {}
-    },
-    {
-      "from": "Slow Wound Healing",
-      "type": "INDICATES",
-      "to": "Type 2 Diabetes",
-      "props": {}
+      "props": {
+        "qualification": "Possible symptom of hyperglycemia (high blood glucose), as described by NIDDK. It is not specific evidence of type 2 diabetes and is not diagnostic; diagnosis requires blood tests. CDC notes type 2 diabetes often has no noticeable symptoms.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
+      }
     },
     {
       "from": "Unexplained Weight Loss",
       "type": "INDICATES",
-      "to": "Type 1 Diabetes",
-      "props": {}
+      "to": "Type 2 Diabetes",
+      "props": {
+        "qualification": "Possible symptom of hyperglycemia (high blood glucose), as described by NIDDK. It is not specific evidence of type 2 diabetes and is not diagnostic; diagnosis requires blood tests. CDC notes type 2 diabetes often has no noticeable symptoms.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
+      }
     },
     {
-      "from": "Polyuria",
+      "from": "Increased Urination",
       "type": "INDICATES",
       "to": "Type 1 Diabetes",
-      "props": {}
+      "props": {
+        "qualification": "NIDDK: in children with type 1 diabetes, symptoms are feeling thirsty and having to urinate more often. Not a diagnosis by itself.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+        "source_title": "Diabetes Tests & Diagnosis - NIDDK",
+        "source_reviewed": "2022-07",
+        "retrieved_on": "2026-12-03"
+      }
     },
     {
-      "from": "Acanthosis Nigricans",
+      "from": "Increased Thirst",
       "type": "INDICATES",
-      "to": "Insulin Resistance",
-      "props": {}
-    },
-    {
-      "from": "Type 2 Diabetes",
-      "type": "CAUSES",
-      "to": "Diabetic Retinopathy",
-      "props": {
-        "mechanism": "Chronic hyperglycemia damages retinal vessels"
-      }
-    },
-    {
-      "from": "Type 2 Diabetes",
-      "type": "CAUSES",
-      "to": "Diabetic Nephropathy",
-      "props": {
-        "mechanism": "Glomerular damage"
-      }
-    },
-    {
-      "from": "Type 2 Diabetes",
-      "type": "CAUSES",
-      "to": "Diabetic Neuropathy",
-      "props": {
-        "mechanism": "Nerve ischemia and glycation"
-      }
-    },
-    {
-      "from": "Type 2 Diabetes",
-      "type": "CAUSES",
-      "to": "Cardiovascular Disease",
-      "props": {
-        "mechanism": "Accelerated atherosclerosis"
-      }
-    },
-    {
-      "from": "Diabetic Neuropathy",
-      "type": "CAUSES",
-      "to": "Diabetic Foot Ulcer",
-      "props": {}
-    },
-    {
-      "from": "Type 1 Diabetes",
-      "type": "CAUSES",
-      "to": "Diabetic Ketoacidosis",
-      "props": {}
-    },
-    {
-      "from": "Type 1 Diabetes",
-      "type": "CAUSES",
-      "to": "Diabetic Retinopathy",
-      "props": {}
-    },
-    {
-      "from": "Metabolic Syndrome",
-      "type": "INCREASES_RISK_OF",
-      "to": "Cardiovascular Disease",
-      "props": {
-        "strength": "high"
-      }
-    },
-    {
-      "from": "Metformin",
-      "type": "MANAGES",
-      "to": "Type 2 Diabetes",
-      "props": {
-        "line": "first"
-      }
-    },
-    {
-      "from": "Metformin",
-      "type": "MANAGES",
-      "to": "Prediabetes",
-      "props": {
-        "line": "adjunct"
-      }
-    },
-    {
-      "from": "Metformin",
-      "type": "MANAGES",
-      "to": "Insulin Resistance",
-      "props": {}
-    },
-    {
-      "from": "Insulin",
-      "type": "MANAGES",
       "to": "Type 1 Diabetes",
       "props": {
-        "line": "required"
-      }
-    },
-    {
-      "from": "Insulin",
-      "type": "MANAGES",
-      "to": "Type 2 Diabetes",
-      "props": {
-        "line": "advanced"
-      }
-    },
-    {
-      "from": "Insulin",
-      "type": "MANAGES",
-      "to": "Gestational Diabetes",
-      "props": {}
-    },
-    {
-      "from": "Empagliflozin",
-      "type": "MANAGES",
-      "to": "Type 2 Diabetes",
-      "props": {
-        "line": "second"
-      }
-    },
-    {
-      "from": "Liraglutide",
-      "type": "MANAGES",
-      "to": "Type 2 Diabetes",
-      "props": {
-        "line": "second"
-      }
-    },
-    {
-      "from": "Gliclazide",
-      "type": "MANAGES",
-      "to": "Type 2 Diabetes",
-      "props": {
-        "line": "second"
-      }
-    },
-    {
-      "from": "Statin",
-      "type": "MITIGATES",
-      "to": "Cardiovascular Disease",
-      "props": {}
-    },
-    {
-      "from": "Statin",
-      "type": "MANAGES",
-      "to": "Dyslipidemia",
-      "props": {}
-    },
-    {
-      "from": "ACE Inhibitor",
-      "type": "MITIGATES",
-      "to": "Diabetic Nephropathy",
-      "props": {}
-    },
-    {
-      "from": "ACE Inhibitor",
-      "type": "MANAGES",
-      "to": "Hypertension",
-      "props": {}
-    },
-    {
-      "from": "Empagliflozin",
-      "type": "MITIGATES",
-      "to": "Diabetic Nephropathy",
-      "props": {}
-    },
-    {
-      "from": "Empagliflozin",
-      "type": "MITIGATES",
-      "to": "Cardiovascular Disease",
-      "props": {}
-    },
-    {
-      "from": "Liraglutide",
-      "type": "MITIGATES",
-      "to": "Obesity",
-      "props": {}
-    },
-    {
-      "from": "Weight Loss",
-      "type": "MITIGATES",
-      "to": "Obesity",
-      "props": {}
-    },
-    {
-      "from": "Weight Loss",
-      "type": "MITIGATES",
-      "to": "Type 2 Diabetes",
-      "props": {
-        "effect": "58% incidence reduction in DPP"
+        "qualification": "NIDDK: in children with type 1 diabetes, symptoms are feeling thirsty and having to urinate more often. Not a diagnosis by itself.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+        "source_title": "Diabetes Tests & Diagnosis - NIDDK",
+        "source_reviewed": "2022-07",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "from": "Weight Loss",
       "type": "MITIGATES",
-      "to": "Prediabetes",
-      "props": {}
-    },
-    {
-      "from": "Regular Exercise",
-      "type": "MITIGATES",
-      "to": "Physical Inactivity",
-      "props": {}
-    },
-    {
-      "from": "Regular Exercise",
-      "type": "MITIGATES",
-      "to": "Insulin Resistance",
-      "props": {}
-    },
-    {
-      "from": "Regular Exercise",
-      "type": "MITIGATES",
-      "to": "Type 2 Diabetes",
-      "props": {}
-    },
-    {
-      "from": "Regular Exercise",
-      "type": "MITIGATES",
-      "to": "Hypertension",
-      "props": {}
-    },
-    {
-      "from": "Mediterranean Diet",
-      "type": "MITIGATES",
-      "to": "Type 2 Diabetes",
-      "props": {}
-    },
-    {
-      "from": "Mediterranean Diet",
-      "type": "MITIGATES",
-      "to": "Cardiovascular Disease",
-      "props": {}
-    },
-    {
-      "from": "Smoking Cessation",
-      "type": "MITIGATES",
-      "to": "Smoking",
-      "props": {}
-    },
-    {
-      "from": "Smoking Cessation",
-      "type": "MITIGATES",
-      "to": "Cardiovascular Disease",
-      "props": {}
-    },
-    {
-      "from": "Reduce Sugar Intake",
-      "type": "MITIGATES",
-      "to": "High Sugar Diet",
-      "props": {}
-    },
-    {
-      "from": "Annual Eye Exam",
-      "type": "DETECTS",
-      "to": "Diabetic Retinopathy",
-      "props": {}
-    },
-    {
-      "from": "Daily Foot Care",
-      "type": "MITIGATES",
-      "to": "Diabetic Foot Ulcer",
-      "props": {}
-    },
-    {
-      "from": "HbA1c",
-      "type": "DIAGNOSES",
       "to": "Type 2 Diabetes",
       "props": {
-        "threshold": ">=6.5%"
+        "qualification": "Prevention: CDC says type 2 diabetes can be prevented or delayed with lifestyle changes. This describes lowering the chance of onset, not treating existing diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "source_title": "Type 2 Diabetes | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Healthy Diet",
+      "type": "MITIGATES",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "qualification": "Prevention: CDC says type 2 diabetes can be prevented or delayed with lifestyle changes. This describes lowering the chance of onset, not treating existing diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "source_title": "Type 2 Diabetes | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Regular Physical Activity",
+      "type": "MITIGATES",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "qualification": "Prevention: CDC says type 2 diabetes can be prevented or delayed with lifestyle changes. This describes lowering the chance of onset, not treating existing diabetes.",
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "source_title": "Type 2 Diabetes | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
@@ -942,7 +926,44 @@
       "type": "DIAGNOSES",
       "to": "Prediabetes",
       "props": {
-        "threshold": "5.7-6.4%"
+        "threshold": "5.7%-6.4%",
+        "confirmation": "Diagnosis requires two abnormal test results (same sample or two samples); repeat to confirm.",
+        "qualification": "Diagnostic criterion, not a screening result. Does not identify the type of diabetes.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "HbA1c",
+      "type": "DIAGNOSES",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "threshold": "6.5% or higher",
+        "confirmation": "Diagnosis requires two abnormal test results (same sample or two samples); repeat to confirm.",
+        "qualification": "Diagnostic criterion, not a screening result. Does not identify the type of diabetes.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Fasting Plasma Glucose",
+      "type": "DIAGNOSES",
+      "to": "Prediabetes",
+      "props": {
+        "threshold": "100-125 mg/dL",
+        "confirmation": "Diagnosis requires two abnormal test results (same sample or two samples); repeat to confirm.",
+        "qualification": "Diagnostic criterion, not a screening result. Does not identify the type of diabetes.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
@@ -950,126 +971,272 @@
       "type": "DIAGNOSES",
       "to": "Type 2 Diabetes",
       "props": {
-        "threshold": ">=126 mg/dL"
+        "threshold": "126 mg/dL or higher",
+        "confirmation": "Diagnosis requires two abnormal test results (same sample or two samples); repeat to confirm.",
+        "qualification": "Diagnostic criterion, not a screening result. Does not identify the type of diabetes.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
-      "from": "Fasting Plasma Glucose",
+      "from": "2-Hour Plasma Glucose (OGTT)",
       "type": "DIAGNOSES",
       "to": "Prediabetes",
       "props": {
-        "threshold": "100-125 mg/dL"
+        "threshold": "140-199 mg/dL",
+        "confirmation": "Diagnosis requires two abnormal test results (same sample or two samples); repeat to confirm.",
+        "qualification": "Diagnostic criterion, not a screening result. Does not identify the type of diabetes.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
-      "from": "Oral Glucose Tolerance Test",
+      "from": "2-Hour Plasma Glucose (OGTT)",
       "type": "DIAGNOSES",
       "to": "Type 2 Diabetes",
       "props": {
-        "threshold": ">=200 mg/dL"
+        "threshold": "200 mg/dL or higher",
+        "confirmation": "Diagnosis requires two abnormal test results (same sample or two samples); repeat to confirm.",
+        "qualification": "Diagnostic criterion, not a screening result. Does not identify the type of diabetes.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
-      "from": "Oral Glucose Tolerance Test",
+      "from": "Random Plasma Glucose",
       "type": "DIAGNOSES",
-      "to": "Gestational Diabetes",
-      "props": {}
-    },
-    {
-      "from": "BMI",
-      "type": "INDICATES",
-      "to": "Obesity",
-      "props": {
-        "threshold": ">=30"
-      }
-    },
-    {
-      "from": "BMI",
-      "type": "INDICATES",
-      "to": "Overweight",
-      "props": {
-        "threshold": "25-29.9"
-      }
-    },
-    {
-      "from": "Urine Albumin-to-Creatinine Ratio",
-      "type": "DETECTS",
-      "to": "Diabetic Nephropathy",
-      "props": {}
-    },
-    {
-      "from": "LDL Cholesterol",
-      "type": "ASSOCIATED_WITH",
-      "to": "Dyslipidemia",
-      "props": {}
-    },
-    {
-      "from": "HbA1c Test",
-      "type": "SCREENS_FOR",
       "to": "Type 2 Diabetes",
-      "props": {}
+      "props": {
+        "threshold": "200 mg/dL or higher, only with classic symptoms of hyperglycemia",
+        "confirmation": "Diagnosis requires two abnormal test results (same sample or two samples); repeat to confirm.",
+        "qualification": "Diagnostic criterion, not a screening result. Does not identify the type of diabetes.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
+      }
     },
     {
       "from": "HbA1c Test",
       "type": "SCREENS_FOR",
       "to": "Prediabetes",
-      "props": {}
+      "props": {
+        "role": "NIDDK: may be used to screen for and diagnose. A single result is not a diagnosis; diagnosis requires confirmation.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
+      }
     },
     {
-      "from": "Fasting Plasma Glucose Test",
+      "from": "HbA1c Test",
       "type": "SCREENS_FOR",
       "to": "Type 2 Diabetes",
-      "props": {}
+      "props": {
+        "role": "NIDDK: may be used to screen for and diagnose. A single result is not a diagnosis; diagnosis requires confirmation.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
+      }
     },
     {
       "from": "Fasting Plasma Glucose Test",
       "type": "SCREENS_FOR",
       "to": "Prediabetes",
-      "props": {}
+      "props": {
+        "role": "NIDDK: may be used to screen for and diagnose. A single result is not a diagnosis; diagnosis requires confirmation.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
+      }
     },
     {
-      "from": "Oral Glucose Tolerance Test (OGTT)",
+      "from": "Fasting Plasma Glucose Test",
       "type": "SCREENS_FOR",
       "to": "Type 2 Diabetes",
-      "props": {}
+      "props": {
+        "role": "NIDDK: may be used to screen for and diagnose. A single result is not a diagnosis; diagnosis requires confirmation.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
+      }
     },
     {
       "from": "Oral Glucose Tolerance Test (OGTT)",
       "type": "SCREENS_FOR",
       "to": "Prediabetes",
-      "props": {}
+      "props": {
+        "role": "NIDDK: may be used to screen for and diagnose. A single result is not a diagnosis; diagnosis requires confirmation.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Oral Glucose Tolerance Test (OGTT)",
+      "type": "SCREENS_FOR",
+      "to": "Type 2 Diabetes",
+      "props": {
+        "role": "NIDDK: may be used to screen for and diagnose. A single result is not a diagnosis; diagnosis requires confirmation.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
+      }
     },
     {
       "from": "Oral Glucose Tolerance Test (OGTT)",
       "type": "SCREENS_FOR",
       "to": "Gestational Diabetes",
-      "props": {}
+      "props": {
+        "role": "Used in pregnancy; if glucose is high two or more times it may indicate gestational diabetes. Not a standalone diagnosis.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+        "source_title": "Diabetes Tests & Diagnosis - NIDDK",
+        "source_reviewed": "2022-07",
+        "retrieved_on": "2026-12-03"
+      }
     },
     {
-      "from": "Random Plasma Glucose Test",
+      "from": "Glucose Challenge Test",
       "type": "SCREENS_FOR",
-      "to": "Type 2 Diabetes",
+      "to": "Gestational Diabetes",
       "props": {
-        "note": "Only with classic hyperglycemia symptoms"
+        "role": "Pregnancy test; a high result means a follow-up OGTT may be needed. Not a diagnosis.",
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+        "source_title": "Diabetes Tests & Diagnosis - NIDDK",
+        "source_reviewed": "2022-07",
+        "retrieved_on": "2026-12-03"
       }
     },
     {
       "from": "HbA1c Test",
       "type": "MEASURES",
       "to": "HbA1c",
-      "props": {}
+      "props": {
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test/",
+        "source_title": "The A1C Test & Diabetes - NIDDK",
+        "source_reviewed": "2018-04",
+        "retrieved_on": "2026-12-03"
+      }
     },
     {
       "from": "Fasting Plasma Glucose Test",
       "type": "MEASURES",
       "to": "Fasting Plasma Glucose",
-      "props": {}
+      "props": {
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+        "source_title": "Diabetes Tests & Diagnosis - NIDDK",
+        "source_reviewed": "2022-07",
+        "retrieved_on": "2026-12-03"
+      }
     },
     {
       "from": "Oral Glucose Tolerance Test (OGTT)",
       "type": "MEASURES",
-      "to": "Oral Glucose Tolerance Test",
-      "props": {}
+      "to": "2-Hour Plasma Glucose (OGTT)",
+      "props": {
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+        "source_title": "Diabetes Tests & Diagnosis - NIDDK",
+        "source_reviewed": "2022-07",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Random Plasma Glucose Test",
+      "type": "MEASURES",
+      "to": "Random Plasma Glucose",
+      "props": {
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+        "source_title": "Diabetes Tests & Diagnosis - NIDDK",
+        "source_reviewed": "2022-07",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Type 2 Diabetes | Diabetes | CDC",
+      "type": "PUBLISHED_BY",
+      "to": "CDC",
+      "props": {
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "source_title": "Type 2 Diabetes | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Diabetes Risk Factors | Diabetes | CDC",
+      "type": "PUBLISHED_BY",
+      "to": "CDC",
+      "props": {
+        "source_name": "CDC",
+        "source_url": "https://www.cdc.gov/diabetes/risk-factors/index.html",
+        "source_title": "Diabetes Risk Factors | Diabetes | CDC",
+        "source_reviewed": "2024-05-15",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Diabetes Tests & Diagnosis - NIDDK",
+      "type": "PUBLISHED_BY",
+      "to": "NIDDK",
+      "props": {
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+        "source_title": "Diabetes Tests & Diagnosis - NIDDK",
+        "source_reviewed": "2022-07",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "Diabetes & Prediabetes Tests - NIDDK",
+      "type": "PUBLISHED_BY",
+      "to": "NIDDK",
+      "props": {
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/diabetes/diabetes-prediabetes",
+        "source_title": "Diabetes & Prediabetes Tests - NIDDK",
+        "source_reviewed": "2020-08",
+        "retrieved_on": "2026-12-03"
+      }
+    },
+    {
+      "from": "The A1C Test & Diabetes - NIDDK",
+      "type": "PUBLISHED_BY",
+      "to": "NIDDK",
+      "props": {
+        "source_name": "NIDDK",
+        "source_url": "https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test/",
+        "source_title": "The A1C Test & Diabetes - NIDDK",
+        "source_reviewed": "2018-04",
+        "retrieved_on": "2026-12-03"
+      }
     }
   ]
 }
