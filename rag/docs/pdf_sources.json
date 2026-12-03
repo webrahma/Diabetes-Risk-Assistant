@@ -1,0 +1,17 @@
+{
+  "9789241565257_eng.pdf": {
+    "title": "WHO Global report on diabetes (2016)",
+    "urls": ["https://www.who.int/publications/i/item/9789241565257"]
+  },
+  "9789241515702-eng.pdf": {
+    "title": "WHO Classification of diabetes mellitus (2019)",
+    "urls": ["https://www.who.int/publications-detail-redirect/classification-of-diabetes-mellitus"]
+  },
+  "cdc_148231_DS1.pdf": {
+    "title": "CDC National Diabetes Statistics Report (data up to 2021)",
+    "urls": [
+      "https://www.cdc.gov/diabetes/data/statistics-report/index.html",
+      "https://stacks.cdc.gov/view/cdc/148231"
+    ]
+  }
+}
