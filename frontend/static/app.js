@@ -7,12 +7,16 @@ const API_BASE =
         ? ""
         : "http://127.0.0.1:8000";
 
+function createSessionId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+    }
+    return `sess-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+let sessionId = createSessionId();
 let history = [];
-let imageBase64 = "";
-let cameraStream = null;
 let lastAnswer = "";
-let recorder = null;
-let audioChunks = [];
 
 /* ================= i18n ================= */
 const I18N = {
@@ -24,23 +28,14 @@ const I18N = {
         assistantName: "Diabetes Risk Expert",
         assistantMeta: "Multi-Tool AI · ML Model, Neo4j Graph & RAG",
         you: "You",
-        welcome: "Hello! Ask about diabetes symptoms, screening tests, or prevention. Share your age, fasting blood glucose, and BMI to get an AI-powered diabetes risk assessment.",
-        s1: "My age is 48, fasting glucose is 145, and BMI is 31. What is my risk?",
+        welcome: "Hello! Ask about diabetes symptoms, screening tests, or prevention. Share your biological sex, age, BMI, blood glucose, and HbA1c to get an AI-powered diabetes risk assessment.",
+        s1: "I am a 48-year-old male, blood glucose 145 mg/dL, HbA1c 6.8%, and BMI 31. What is my risk?",
         s2: "What are the early symptoms of Type 2 diabetes?",
         s3: "What is the difference between HbA1c and fasting blood sugar?",
         s4: "How can I prevent Type 2 diabetes through diet and exercise?",
-        liveCamera: "Live Camera",
-        close: "Close",
-        capture: "Capture Photo",
-        imageAttached: "Image attached",
-        imageHint: "Will be included with your next message",
-        remove: "Remove",
-        attach: "Attach Image",
-        camera: "Camera",
-        mic: "Mic",
-        stop: "Stop",
+        newChat: "New Chat",
         listen: "Listen",
-        placeholder: "Ask about diabetes risk, symptoms, or share glucose, BMI & age...",
+        placeholder: "Ask about diabetes risk, symptoms, or share glucose, HbA1c, BMI, age & sex...",
         send: "Send",
         footnote: "For severe hypoglycemia or diabetic emergencies, contact emergency services immediately.",
         thinking: "Analyzing diabetes data & running tools...",
@@ -53,12 +48,8 @@ const I18N = {
         speak: "Listen",
         errorPrefix: "Error",
         requestFailed: "Request failed",
-        badImage: "Please select a PNG, JPG, or WEBP image.",
-        noCamera: "Could not access camera.",
         askFirst: "Ask a question first.",
         noTTS: "Speech synthesis is not supported in this browser.",
-        voiceRecorded: "Voice clip recorded locally. Please type or clarify your question in the text box.",
-        noMic: "Microphone access denied or unavailable.",
         switchLang: "التبديل إلى العربية",
     },
     ar: {
@@ -69,23 +60,14 @@ const I18N = {
         assistantName: "خبير مخاطر السكري",
         assistantMeta: "وكيل ذكي متعدد الأدوات · ML و Neo4j و RAG",
         you: "أنت",
-        welcome: "أهلاً بك! اسأل عن أعراض السكري، التحاليل، أو طرق الوقاية. شاركني عمرك ومستوى السكر الصائم ومؤشر كتلة الجسم (BMI) لتقييم مستوى الخطورة.",
-        s1: "عمري ٤٨، السكر الصائم ١٤٥، ومؤشر كتلة الجسم ٣١. ما هي نسبة خطورتي؟",
+        welcome: "أهلاً بك! اسأل عن أعراض السكري، التحاليل، أو طرق الوقاية. شاركني الجنس والعمر ومؤشر كتلة الجسم (BMI) ومستوى السكر بالدم والسكر التراكمي (HbA1c) لتقييم مستوى الخطورة.",
+        s1: "أنا رجل عمري ٤٨ سنة، سكر الدم ١٤٥، السكر التراكمي ٦.٨٪، ومؤشر كتلة الجسم ٣١. ما هي نسبة خطورتي؟",
         s2: "ما هي الأعراض المبكرة لمرض السكري من النوع الثاني؟",
         s3: "ما الفرق بين تحليل السكر التراكمي (HbA1c) والسكر الصائم؟",
         s4: "كيف أقي نفسي من السكري عبر التغذية والرياضة؟",
-        liveCamera: "الكاميرا المباشرة",
-        close: "إغلاق",
-        capture: "التقاط صورة",
-        imageAttached: "تم إرفاق صورة",
-        imageHint: "سيتم إرسالها مع رسالتك القادمة",
-        remove: "حذف",
-        attach: "إرفاق صورة",
-        camera: "الكاميرا",
-        mic: "الميكروفون",
-        stop: "إيقاف",
+        newChat: "محادثة جديدة",
         listen: "استماع",
-        placeholder: "اسأل عن السكري أو الأعراض، أو أدخل السكر الصائم وBMI والعمر...",
+        placeholder: "اسأل عن السكري أو الأعراض، أو أدخل السكر وHbA1c وBMI والعمر والجنس...",
         send: "إرسال",
         footnote: "في حالات الهبوط الحاد للسكر أو الطوارئ، اتصل بالإسعاف فوراً.",
         thinking: "جارٍ تحليل بيانات السكري وتشغيل الأدوات...",
@@ -98,12 +80,8 @@ const I18N = {
         speak: "استماع",
         errorPrefix: "خطأ",
         requestFailed: "فشل الطلب",
-        badImage: "يرجى اختيار صورة بصيغة PNG أو JPG أو WEBP.",
-        noCamera: "تعذر الوصول إلى الكاميرا.",
         askFirst: "اسأل سؤالاً أولاً.",
         noTTS: "المتصفح لا يدعم القراءة الصوتية.",
-        voiceRecorded: "تم تسجيل المقطع الصوتي محلياً. يرجى كتابة سؤالك أو توضيحه في مربع النص.",
-        noMic: "تم رفض الوصول إلى الميكروفون أو أنه غير متاح.",
         switchLang: "Switch to English",
     },
 };
@@ -129,8 +107,6 @@ function applyLanguage() {
     });
     const toggle = $("langToggle");
     if (toggle) toggle.setAttribute("aria-label", t("switchLang"));
-    const micLabel = $("micLabel");
-    if (micLabel && recorder && recorder.state === "recording") micLabel.textContent = t("stop");
 }
 
 document.addEventListener("click", (e) => {
@@ -245,14 +221,6 @@ function appendMessage(text, kind = "bot", opts = {}) {
     if (kind === "user") card.appendChild(header);
     card.appendChild(body);
 
-    if (opts.image) {
-        const img = document.createElement("img");
-        img.className = "msg-img";
-        img.src = opts.image;
-        img.alt = t("imageAttached");
-        card.appendChild(img);
-    }
-
     if (kind === "bot" && !opts.error && Array.isArray(opts.logs)) {
         const details = document.createElement("details");
         details.className = "trace-box";
@@ -332,97 +300,6 @@ function showTyping() {
     return article;
 }
 
-/* ================= Image ================= */
-function setImagePreview(dataUrl) {
-    imageBase64 = dataUrl || "";
-    const box = $("imagePreviewBox");
-    const img = $("previewImg");
-    if (!box || !img) return;
-
-    if (imageBase64) {
-        img.src = imageBase64;
-        box.classList.remove("hidden");
-    } else {
-        img.removeAttribute("src");
-        box.classList.add("hidden");
-    }
-}
-
-const imageInput = $("image");
-if (imageInput) {
-    imageInput.addEventListener("change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const allowed = ["image/png", "image/jpeg", "image/webp"];
-        if (!allowed.includes(file.type)) {
-            alert(t("badImage"));
-            return;
-        }
-        const reader = new FileReader();
-        reader.onload = () => {
-            if (typeof reader.result === "string") {
-                setImagePreview(reader.result);
-            }
-        };
-        reader.readAsDataURL(file);
-    });
-}
-
-const removeBtn = $("remove");
-if (removeBtn) {
-    removeBtn.onclick = () => {
-        if (imageInput) imageInput.value = "";
-        setImagePreview("");
-    };
-}
-
-/* ================= Camera ================= */
-const cameraBtn = $("camera");
-const closeCameraBtn = $("closeCamera");
-const snapBtn = $("snap");
-
-function stopCamera() {
-    if (cameraStream) {
-        cameraStream.getTracks().forEach((tr) => tr.stop());
-        cameraStream = null;
-    }
-    const box = $("cameraBox");
-    if (box) box.classList.add("hidden");
-}
-
-if (cameraBtn) {
-    cameraBtn.onclick = async () => {
-        try {
-            cameraStream = await navigator.mediaDevices.getUserMedia({ video: true });
-            const video = $("video");
-            const box = $("cameraBox");
-            if (video) video.srcObject = cameraStream;
-            if (box) box.classList.remove("hidden");
-        } catch {
-            alert(t("noCamera"));
-        }
-    };
-}
-
-if (closeCameraBtn) {
-    closeCameraBtn.onclick = stopCamera;
-}
-
-if (snapBtn) {
-    snapBtn.onclick = () => {
-        const video = $("video");
-        const canvas = $("canvas");
-        if (!video || !canvas) return;
-        canvas.width = video.videoWidth || 640;
-        canvas.height = video.videoHeight || 480;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return;
-        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-        setImagePreview(canvas.toDataURL("image/jpeg", 0.85));
-        stopCamera();
-    };
-}
-
 /* ================= Text-to-speech ================= */
 const listenBtn = $("listen");
 if (listenBtn) {
@@ -435,34 +312,18 @@ if (listenBtn) {
     };
 }
 
-/* ================= Microphone ================= */
-const micBtn = $("mic");
-if (micBtn) {
-    micBtn.onclick = async () => {
-        const micLabel = $("micLabel");
-        if (recorder && recorder.state === "recording") {
-            recorder.stop();
-            micBtn.classList.remove("recording");
-            if (micLabel) micLabel.textContent = t("mic");
-            return;
-        }
-        try {
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            audioChunks = [];
-            recorder = new MediaRecorder(stream);
-            recorder.ondataavailable = (ev) => {
-                if (ev.data.size > 0) audioChunks.push(ev.data);
-            };
-            recorder.onstop = () => {
-                stream.getTracks().forEach((tr) => tr.stop());
-                alert(t("voiceRecorded"));
-            };
-            recorder.start();
-            micBtn.classList.add("recording");
-            if (micLabel) micLabel.textContent = t("stop");
-        } catch {
-            alert(t("noMic"));
-        }
+/* ================= New Chat ================= */
+const newChatBtn = $("newChat");
+if (newChatBtn) {
+    newChatBtn.onclick = () => {
+        sessionId = createSessionId();
+        history = [];
+        lastAnswer = "";
+        const container = $("messages");
+        if (!container) return;
+        container.querySelectorAll("article.msg:not(.welcome)").forEach((el) => el.remove());
+        const msgInput = $("message");
+        if (msgInput) msgInput.focus();
     };
 }
 
@@ -487,7 +348,7 @@ if (chatForm) {
         const messageText = msgInput ? msgInput.value.trim() : "";
         if (!messageText) return;
 
-        appendMessage(messageText, "user", { image: imageBase64 || undefined });
+        appendMessage(messageText, "user");
         history.push({ role: "user", content: messageText });
         if (msgInput) msgInput.value = "";
         if (sendBtn) { sendBtn.disabled = true; sendBtn.classList.add("loading"); }
@@ -499,7 +360,7 @@ if (chatForm) {
             const res = await fetch(`${API_BASE}/chat`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ message: messageText }),
+                body: JSON.stringify({ message: messageText, session_id: sessionId }),
             });
 
             let data = {};
@@ -508,6 +369,7 @@ if (chatForm) {
                 throw new Error(data.detail || t("requestFailed"));
             }
 
+            if (data.session_id) sessionId = data.session_id;
             lastAnswer = data.reply || data.answer || "";
             if (typing) typing.remove();
             appendMessage(lastAnswer, "bot", {
@@ -520,8 +382,6 @@ if (chatForm) {
             appendMessage(`${t("errorPrefix")}: ${err.message}`, "bot", { error: true });
         } finally {
             if (sendBtn) { sendBtn.disabled = false; sendBtn.classList.remove("loading"); }
-            if (imageInput) imageInput.value = "";
-            setImagePreview("");
             if (msgInput) msgInput.focus();
         }
     });

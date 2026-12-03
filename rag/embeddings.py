@@ -17,6 +17,13 @@ import hashlib
 import math
 import os
 import re
+import sys
+
+if sys.platform == "win32" and hasattr(os, "add_dll_directory"):
+    # Ensure MSVC runtime DLLs installed by msvc-runtime inside .venv are discoverable by onnxruntime.
+    for _dll_dir in (sys.prefix, os.path.join(sys.prefix, "Scripts")):
+        if os.path.isdir(_dll_dir):
+            os.add_dll_directory(_dll_dir)
 
 from chromadb import Documents, EmbeddingFunction, Embeddings
 

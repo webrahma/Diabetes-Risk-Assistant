@@ -41,8 +41,31 @@ _QUERIES = {
         "[r IN relationships(p) | r.source_url] AS source_urls "
         "LIMIT 25",
 }
-_EXISTS = "MATCH (e) WHERE toLower(e.name) = $name RETURN e.name AS name, labels(e)[0] AS label LIMIT 1"
+_EXISTS = (
+    "MATCH (e) WHERE toLower(e.name) = $name OR toLower(e.name) CONTAINS $name "
+    "RETURN e.name AS name, labels(e)[0] AS label "
+    "ORDER BY (toLower(e.name) = $name) DESC, size(e.name) ASC LIMIT 1"
+)
 MAX_ENTITY_LEN = 100
+
+_ENTITY_ALIASES = {
+    "diabetes": "Type 2 Diabetes",
+    "excessive thirst": "Increased Thirst",
+    "thirst": "Increased Thirst",
+    "frequent urination": "Increased Urination",
+    "urination": "Increased Urination",
+    "weight loss": "Unexplained Weight Loss",
+    "obesity": "Overweight or Obesity",
+    "overweight": "Overweight or Obesity",
+    "hba1c": "HbA1c Test",
+    "a1c": "HbA1c Test",
+    "fasting glucose": "Fasting Plasma Glucose Test",
+    "fasting blood sugar": "Fasting Plasma Glucose Test",
+    "ogtt": "Oral Glucose Tolerance Test (OGTT)",
+    "diet": "Healthy Diet",
+    "exercise": "Regular Physical Activity",
+    "physical activity": "Regular Physical Activity",
+}
 
 _driver = None
 
@@ -85,7 +108,8 @@ def query_graph(entity: str, query_type: str = "related") -> dict:
             found = session.run(_EXISTS, params).data()
             if not found:
                 return _error(f"Entity '{entity}' not found in the knowledge graph")
-            rows = session.run(_QUERIES[query_type], params).data()
+            resolved_params = {"name": found[0]["name"].lower()}
+            rows = session.run(_QUERIES[query_type], resolved_params).data()
     except Exception as exc:  # driver/network/auth errors all surface the same way
         logger.error("Neo4j query failed: %s", exc)
         return _error(f"Knowledge graph unavailable: {exc}")
@@ -102,12 +126,23 @@ def query_graph(entity: str, query_type: str = "related") -> dict:
     }
 
 
-def query_diabetes_graph(entity: str) -> dict:
-    """Entry point used by agent/workflow.py: all direct relations of `entity`."""
-    res = query_graph(entity, "related")
+def query_diabetes_graph(entity: str, query_type: str = "related") -> dict:
+    """Entry point used by agent/workflow.py: query relations of `entity`."""
+    normalized = entity.strip().lower() if isinstance(entity, str) else ""
+    lookup_entity = _ENTITY_ALIASES.get(normalized, entity)
+    res = query_graph(lookup_entity, query_type)
     if res["status"] != "success":
         return res
     d = res["data"]
+    if d["query_type"] != "related":
+        return {
+            "status": "ok",
+            "source": "neo4j",
+            "entity": d["entity"],
+            "entity_type": d["entity_type"],
+            "query_type": d["query_type"],
+            "results": d["results"],
+        }
     relations = [
         {"type": r["relationship"], "target": r["name"], "target_type": r["label"],
          "direction": "outgoing" if r["outgoing"] else "incoming",

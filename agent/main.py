@@ -5,11 +5,10 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from langchain_core.messages import HumanMessage
 from pydantic import BaseModel, Field
 
 from agent.config import BASE_DIR, LOGS_FILE, OLLAMA_BASE_URL, OLLAMA_MODEL
-from agent.workflow import agent_app
+from agent.workflow import run_agent
 
 app = FastAPI(title="DiabetesCare AI")
 
@@ -27,9 +26,16 @@ app.mount("/static", StaticFiles(directory=FRONTEND_DIR / "static"), name="stati
 
 class ChatRequest(BaseModel):
     message: str = Field(..., min_length=1, description="User message")
+    session_id: str | None = Field(None, description="Conversation session ID for multi-turn memory")
 
 
-def save_test_log(user_message: str, reply: str, iterations: int, logs: list[dict]) -> None:
+def save_test_log(
+    user_message: str,
+    reply: str,
+    iterations: int,
+    logs: list[dict],
+    session_id: str | None = None,
+) -> None:
     """Append each agent run to the JSON test logs file."""
     LOGS_FILE.parent.mkdir(parents=True, exist_ok=True)
     existing = []
@@ -42,6 +48,7 @@ def save_test_log(user_message: str, reply: str, iterations: int, logs: list[dic
     existing.append(
         {
             "timestamp": datetime.now(timezone.utc).isoformat(),
+            "session_id": session_id,
             "user_message": user_message,
             "iterations_used": iterations,
             "iteration_logs": logs,
@@ -74,24 +81,21 @@ def health_check():
 def chat(request: ChatRequest):
     """Run the LangGraph agent and return the reply with iteration logs."""
     try:
-        result = agent_app.invoke(
-            {
-                "messages": [HumanMessage(content=request.message)],
-                "iteration_count": 0,
-                "iteration_logs": [],
-            }
+        output = run_agent(request.message, session_id=request.session_id)
+
+        save_test_log(
+            request.message,
+            output["reply"],
+            output["iterations_used"],
+            output["iteration_logs"],
+            session_id=output["session_id"],
         )
 
-        final_reply = result["messages"][-1].content
-        iterations_used = result.get("iteration_count", 0)
-        iteration_logs = result.get("iteration_logs", [])
-
-        save_test_log(request.message, final_reply, iterations_used, iteration_logs)
-
         return {
-            "reply": final_reply,
-            "iterations_used": iterations_used,
-            "iteration_logs": iteration_logs,
+            "session_id": output["session_id"],
+            "reply": output["reply"],
+            "iterations_used": output["iterations_used"],
+            "iteration_logs": output["iteration_logs"],
         }
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Agent execution failed: {str(exc)}")
