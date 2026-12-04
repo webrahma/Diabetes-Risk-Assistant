@@ -127,9 +127,54 @@
                 </article>
             </div>
 
+            <!-- Quick risk assessment form -->
+            <form id="riskForm" class="risk-card" hidden aria-labelledby="riskTitle">
+                <h2 id="riskTitle" data-i18n="riskTitle">Quick Risk Assessment</h2>
+                <div class="risk-grid">
+                    <label><span data-i18n="fSex">Biological sex</span>
+                        <select name="sex" required>
+                            <option value="" data-i18n="fChoose">Choose…</option>
+                            <option value="female" data-i18n="fFemale">Female</option>
+                            <option value="male" data-i18n="fMale">Male</option>
+                        </select>
+                    </label>
+                    <label><span data-i18n="fAge">Age (years)</span>
+                        <input name="age" type="number" min="1" max="120" step="1" required />
+                    </label>
+                    <label><span data-i18n="fBmi">BMI</span>
+                        <input name="bmi" type="number" min="12" max="60" step="0.1" required />
+                    </label>
+                    <label><span data-i18n="fGlucose">Blood glucose (mg/dL)</span>
+                        <input name="glucose" type="number" min="20" max="600" step="1" required />
+                    </label>
+                    <label><span data-i18n="fHba1c">HbA1c (%)</span>
+                        <input name="hba1c" type="number" min="3" max="15" step="0.1" required />
+                    </label>
+                    <label class="risk-check"><input name="noHba1c" type="checkbox" />
+                        <span data-i18n="fUnknown">I don't know my HbA1c</span>
+                    </label>
+                </div>
+                <details class="bmi-calc">
+                    <summary data-i18n="bmiHelp">Don't know your BMI? Calculate it</summary>
+                    <div class="risk-grid">
+                        <label><span data-i18n="fWeight">Weight (kg)</span>
+                            <input name="weight" type="number" min="20" max="400" step="0.1" />
+                        </label>
+                        <label><span data-i18n="fHeight">Height (cm)</span>
+                            <input name="height" type="number" min="80" max="250" step="0.1" />
+                        </label>
+                    </div>
+                </details>
+                <button type="submit" class="btn btn-primary" data-i18n="riskSubmit">Assess my risk</button>
+            </form>
+
             <!-- Input Composer -->
             <form id="chatForm" class="composer">
                 <div class="composer-tools">
+                    <button type="button" id="riskToggle" class="btn btn-tool" aria-expanded="false"
+                        aria-controls="riskForm">
+                        <span data-i18n="riskTitle">Quick Risk Assessment</span>
+                    </button>
                     <button type="button" id="newChat" class="btn btn-tool">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

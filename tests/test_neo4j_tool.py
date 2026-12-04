@@ -153,3 +153,23 @@ def test_agent_wrapper_includes_qualification(patch_driver):
     patch_driver(rows=[{"name": "Increased Thirst", "label": "Symptom", "relationship": "INDICATES",
                         "outgoing": False, "qualification": "not diagnostic"}])
     assert graph_tool.query_diabetes_graph("Type 2 Diabetes")["relations"][0]["qualification"] == "not diagnostic"
+
+
+@pytest.mark.parametrize("failures,status", [(1, "success"), (2, "error")])
+def test_dropped_connection_is_retried_once(monkeypatch, failures, status):
+    from neo4j.exceptions import ServiceUnavailable
+
+    made = []
+
+    def get_driver():
+        broken = len(made) < failures
+        driver, _ = fake_driver(exc=ServiceUnavailable("defunct connection") if broken else None)
+        made.append(driver)
+        graph_tool._driver = driver
+        return driver
+
+    monkeypatch.setattr(graph_tool, "_driver", None)
+    monkeypatch.setattr(graph_tool, "_get_driver", get_driver)
+    assert graph_tool.query_graph("Obesity")["status"] == status
+    assert len(made) == 2
+    made[0].close.assert_called_once()

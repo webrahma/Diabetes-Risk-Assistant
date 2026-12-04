@@ -79,8 +79,30 @@ def _get_driver():
             config.NEO4J_URI,
             auth=(config.NEO4J_USER, config.NEO4J_PASSWORD),
             connection_timeout=5,
+            # AuraDB drops idle connections: retire them early and ping idle ones before reuse.
+            max_connection_lifetime=200,
+            liveness_check_timeout=30,
         )
     return _driver
+
+
+def _reset_driver() -> None:
+    global _driver
+    old, _driver = _driver, None
+    if old is not None:
+        try:
+            old.close()
+        except Exception as exc:  # a dead driver may fail to close; it is discarded anyway
+            logger.warning("Closing stale Neo4j driver failed: %s", exc)
+
+
+def _fetch(query_type: str, name: str):
+    """Return (matched entity rows, result rows); both queries are read-only."""
+    with _get_driver().session() as session:
+        found = session.run(_EXISTS, {"name": name}).data()
+        if not found:
+            return found, []
+        return found, session.run(_QUERIES[query_type], {"name": found[0]["name"].lower()}).data()
 
 
 def _error(msg: str) -> dict:
@@ -102,14 +124,17 @@ def query_graph(entity: str, query_type: str = "related") -> dict:
     if query_type not in _QUERIES:
         return _error(f"query_type must be one of: {', '.join(_QUERIES)}")
 
-    params = {"name": entity.lower()}
     try:
-        with _get_driver().session() as session:
-            found = session.run(_EXISTS, params).data()
-            if not found:
-                return _error(f"Entity '{entity}' not found in the knowledge graph")
-            resolved_params = {"name": found[0]["name"].lower()}
-            rows = session.run(_QUERIES[query_type], resolved_params).data()
+        from neo4j.exceptions import DriverError, Neo4jError
+
+        try:
+            found, rows = _fetch(query_type, entity.lower())
+        except (Neo4jError, DriverError) as exc:  # DriverError covers ServiceUnavailable and SessionExpired
+            logger.warning("Neo4j query failed, reconnecting once: %s", exc)
+            _reset_driver()
+            found, rows = _fetch(query_type, entity.lower())
+        if not found:
+            return _error(f"Entity '{entity}' not found in the knowledge graph")
     except Exception as exc:  # driver/network/auth errors all surface the same way
         logger.error("Neo4j query failed: %s", exc)
         return _error(f"Knowledge graph unavailable: {exc}")

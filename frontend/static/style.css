@@ -1305,3 +1305,39 @@ html[dir="rtl"] .btn-primary:hover .send-icon {
         transition-duration: .001ms !important;
     }
 }
+
+/* ---------- Quick risk assessment card ---------- */
+.risk-card {
+    margin: 0 16px 8px;
+    padding: 14px 16px;
+    max-height: 55vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+    background: var(--bg-solid);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.risk-card[hidden] { display: none; }
+.risk-card h2 { font-size: 0.95rem; color: var(--primary-deep); margin-bottom: 10px; }
+.risk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.risk-card label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: var(--text-muted); }
+
+.risk-card input[type="number"],
+.risk-card select {
+    width: 100%;
+    padding: 8px 10px;
+    font: inherit;
+    color: var(--text-main);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+}
+
+.risk-card input:focus-visible,
+.risk-card select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.risk-card input:disabled { opacity: 0.5; }
+.risk-card .risk-check { flex-direction: row; align-items: center; align-self: end; padding-bottom: 9px; }
+.bmi-calc { margin: 10px 0; font-size: 0.82rem; color: var(--primary); }
+.bmi-calc summary { cursor: pointer; margin-bottom: 8px; }

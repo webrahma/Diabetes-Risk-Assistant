@@ -51,6 +51,11 @@ const I18N = {
         askFirst: "Ask a question first.",
         noTTS: "Speech synthesis is not supported in this browser.",
         switchLang: "التبديل إلى العربية",
+        riskTitle: "Quick Risk Assessment",
+        fSex: "Biological sex", fChoose: "Choose…", fFemale: "Female", fMale: "Male",
+        fAge: "Age (years)", fBmi: "BMI", fGlucose: "Blood glucose (mg/dL)", fHba1c: "HbA1c (%)",
+        fUnknown: "I don't know my HbA1c", bmiHelp: "Don't know your BMI? Calculate it",
+        fWeight: "Weight (kg)", fHeight: "Height (cm)", riskSubmit: "Assess my risk",
     },
     ar: {
         brandName: "ديابيتس كير",
@@ -83,6 +88,12 @@ const I18N = {
         askFirst: "اسأل سؤالاً أولاً.",
         noTTS: "المتصفح لا يدعم القراءة الصوتية.",
         switchLang: "Switch to English",
+        riskTitle: "تقييم سريع للخطورة",
+        fSex: "الجنس", fChoose: "اختر…", fFemale: "أنثى", fMale: "ذكر",
+        fAge: "العمر (بالسنوات)", fBmi: "مؤشر كتلة الجسم (BMI)", fGlucose: "مستوى السكر في الدم (mg/dL)",
+        fHba1c: "السكر التراكمي (HbA1c %)", fUnknown: "لا أعرف السكر التراكمي",
+        bmiHelp: "لا تعرف مؤشر كتلة جسمك؟ احسبه", fWeight: "الوزن (كغ)", fHeight: "الطول (سم)",
+        riskSubmit: "قيّم خطورتي",
     },
 };
 
@@ -319,6 +330,9 @@ if (newChatBtn) {
         sessionId = createSessionId();
         history = [];
         lastAnswer = "";
+        riskForm.reset();
+        riskForm.elements.hba1c.disabled = false;
+        showRiskForm(false);
         const container = $("messages");
         if (!container) return;
         container.querySelectorAll("article.msg:not(.welcome)").forEach((el) => el.remove());
@@ -336,6 +350,43 @@ document.addEventListener("click", (e) => {
     if (msgInput) msgInput.value = chip.textContent.trim();
     const form = $("chatForm");
     if (form) form.requestSubmit();
+});
+
+/* ================= Quick risk form ================= */
+const riskForm = $("riskForm");
+const riskToggle = $("riskToggle");
+
+function showRiskForm(open) {
+    riskForm.hidden = !open;
+    riskToggle.setAttribute("aria-expanded", String(open));
+}
+riskToggle.onclick = () => showRiskForm(riskForm.hidden);
+
+riskForm.addEventListener("input", (e) => {
+    const f = riskForm.elements;
+    if (e.target === f.noHba1c) {
+        f.hba1c.disabled = f.noHba1c.checked;
+        if (f.noHba1c.checked) f.hba1c.value = "";
+    }
+    if ((e.target === f.weight || e.target === f.height) && f.weight.validity.valid && f.height.validity.valid
+        && f.weight.value && f.height.value) {
+        f.bmi.value = (f.weight.value / (f.height.value / 100) ** 2).toFixed(1);
+    }
+});
+
+riskForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if ($("sendBtn").disabled) return; // a reply is still pending
+    const f = riskForm.elements;
+    const unknown = f.noHba1c.checked;
+    // The wording is parsed by agent/guardrails.py; tests/test_guardrails.py covers both languages.
+    $("message").value = lang === "ar"
+        ? `تقييم الخطورة: الجنس: ${f.sex.value === "male" ? "ذكر" : "أنثى"}. العمر: ${f.age.value}. مؤشر كتلة الجسم (BMI): ${f.bmi.value}. سكر الدم: ${f.glucose.value} mg/dL. `
+          + (unknown ? "لا أعرف السكر التراكمي (HbA1c)." : `السكر التراكمي (HbA1c): ${f.hba1c.value}%.`)
+        : `Risk assessment: Sex: ${f.sex.value}. Age: ${f.age.value}. BMI: ${f.bmi.value}. Blood glucose: ${f.glucose.value} mg/dL. `
+          + (unknown ? "I don't know my HbA1c." : `HbA1c: ${f.hba1c.value}%.`);
+    showRiskForm(false);
+    $("chatForm").requestSubmit();
 });
 
 /* ================= Submit chat message ================= */
