@@ -1,4 +1,5 @@
 import pytest
+from langchain_core.messages import AIMessage
 
 from agent import guardrails as g
 from agent import workflow
@@ -113,3 +114,56 @@ def test_note_when_no_history_was_given(lang, phrase):
     full = g.risk_section(output, ["hypertension", "heart_disease", "smoking_history"], lang)
     assert chr(10) * 2 in full and phrase in full.split(chr(10) * 2)[-1]
     assert phrase not in g.risk_section(output, [], lang)
+
+
+PASSAGE = {"text": "Diabetes caused 1.5 million deaths in 2012.",
+           "citation": "WHO Global report on diabetes (2016), page 6 (https://www.who.int/x)"}
+
+
+class FakeLLM:
+    def __init__(self, *replies):
+        self.replies, self.seen = list(replies), []
+
+    def invoke(self, messages):
+        self.seen.append(messages[-1].content)
+        reply = self.replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return AIMessage(content=reply)
+
+
+def ask_docs(agent, monkeypatch, text, query_reply=None):
+    llm, queries = FakeLLM(*([] if query_reply is None else [query_reply])), []
+
+    def rag(query, top_k):
+        queries.append(query)
+        return {"status": "ok", "results": [PASSAGE]}
+
+    monkeypatch.setattr(workflow, "plain_llm", llm)
+    monkeypatch.setattr(workflow, "_rag_fn", rag)
+    return agent(text, "ar-rag")["reply"], queries, llm.seen
+
+
+def test_arabic_question_searches_in_english_and_quotes_verbatim(agent, monkeypatch):
+    reply, queries, seen = ask_docs(agent, monkeypatch, "هل السكري مرض معدٍ؟", "Is diabetes contagious?")
+    assert queries == ["Is diabetes contagious?"] and seen == ["هل السكري مرض معدٍ؟"]
+    assert reply.startswith(g.TEXT["ar"]["documents"]) and reply.endswith(g.TEXT["ar"]["disclaimer"])
+    assert f"> {PASSAGE['text']}" in reply and PASSAGE["citation"] in reply
+
+
+def test_english_question_is_not_translated(agent, monkeypatch):
+    reply, queries, seen = ask_docs(agent, monkeypatch, "Is diabetes contagious?")
+    assert queries == ["Is diabetes contagious?"] and seen == [] and PASSAGE["text"] in reply
+
+
+@pytest.mark.parametrize("bad", ["糖尿病", "هل السكري معد", "", ConnectionError("ollama down")])
+def test_unusable_query_translation_keeps_the_original(agent, monkeypatch, bad):
+    _, queries, _ = ask_docs(agent, monkeypatch, "هل السكري مرض معدٍ؟", bad)
+    assert queries == ["هل السكري مرض معدٍ؟"]
+
+
+def test_runaway_query_translation_is_discarded(monkeypatch):
+    cut = AIMessage(content="diabetes diabetes", response_metadata={"done_reason": "length"})
+    monkeypatch.setattr(workflow, "plain_llm", FakeLLM(""))
+    monkeypatch.setattr(workflow.plain_llm, "invoke", lambda messages: cut)
+    assert workflow._english_query("سؤال") == "سؤال"

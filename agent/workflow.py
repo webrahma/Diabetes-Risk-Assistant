@@ -1,4 +1,5 @@
 import json
+import logging
 import math
 import re
 import uuid
@@ -306,6 +307,7 @@ plain_llm = ChatOllama(
     model=OLLAMA_MODEL,
     base_url=OLLAMA_BASE_URL,
     temperature=0,
+    num_predict=800,  # qwen can repeat one word forever
 )
 llm_with_tools = plain_llm.bind_tools(TOOLS)
 
@@ -330,6 +332,21 @@ def _call_tool(name: str, args: dict, logs: list) -> dict:
     output = _parse_tool_output(TOOLS_BY_NAME[name].invoke(args))
     logs.append({"iteration": 1, "selected_action": name, "tool_input": args, "tool_output": output})
     return output
+
+
+def _english_query(text: str) -> str:
+    """The documents are English, so an Arabic question matches nothing. Falls back to `text`."""
+    instruction = ("Translate the user's Arabic question into one short English search query "
+                   "about diabetes. Output only the query. Do not answer it.")
+    try:
+        reply = plain_llm.invoke([SystemMessage(content=instruction), HumanMessage(content=text)])
+    except Exception:
+        logging.getLogger(__name__).warning("Query translation failed", exc_info=True)
+        return text
+    query = reply.content.strip()
+    looped = reply.response_metadata.get("done_reason") == "length"
+    usable = query and not looped and g.language(query) == "en" and not g.CJK.search(query)
+    return query[:500] if usable else text
 
 
 def prepare_node(state: AgentState) -> dict:
@@ -407,7 +424,10 @@ def prepare_node(state: AgentState) -> dict:
         return {**update, "iteration_logs": logs}
 
     # Everything else is quoted from the documents: the 3B model adds facts when it summarizes.
-    output = _call_tool("search_diabetes_docs", {"query": text[:500], "top_k": 2}, logs)
+    query = text[:500]
+    if g.language(query) == "ar":
+        query = _english_query(query)
+    output = _call_tool("search_diabetes_docs", {"query": query, "top_k": 2}, logs)
     found = output.get("status") == "ok" and output.get("results")
     parts.append(g.document_section(output["results"], lang) if found else t["no_info"])
     return done()
