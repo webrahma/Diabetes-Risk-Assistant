@@ -50,24 +50,6 @@ URL_SEPARATOR = " | "  # Chroma metadata must be simple values, so URLs are join
 MIN_PAGE_CHARS = 50  # pages with less text than this (blank pages, figures) are skipped
 
 
-def read_document(path: Path) -> tuple[str, list[str], str]:
-    """Read a .txt document. Return (title, source_urls, body).
-    The header above '---' is metadata, so it is NOT part of the searched text."""
-    raw = path.read_text(encoding="utf-8")
-    header, separator, body = raw.partition("\n---\n")
-    if not separator:  # no header found: treat the whole file as the body
-        header, body = "", raw
-
-    title = path.stem.replace("_", " ").title()
-    urls = []
-    for line in header.splitlines():
-        if line.startswith("TITLE:"):
-            title = line.removeprefix("TITLE:").strip()
-        elif line.startswith("SOURCE:"):
-            urls.append(line.removeprefix("SOURCE:").strip())
-    return title, urls, body.strip()
-
-
 def clean_pdf_text(text: str) -> str:
     """PDF text comes out with line breaks in the middle of sentences and words
     split with hyphens at line ends. Tidy that so chunks read normally."""
@@ -138,41 +120,56 @@ def load_pdf_sources(docs_dir: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+
 def collect_chunks(docs_dir: Path):
-    """Read all documents and return (ids, texts, metadatas) ready for ChromaDB."""
+    """Read all PDF documents and return (ids, texts, metadatas) ready for ChromaDB."""
     ids, texts, metadatas = [], [], []
 
     def add(chunk_id, title, chunk, filename, urls, index, page):
         ids.append(chunk_id)
-        # the title is added so a chunk still makes sense on its own
+
+        # Add the title so each chunk has context on its own
         texts.append(f"{title}: {chunk}")
-        metadatas.append(
-            {
-                "source": filename,
-                "title": title,
-                "source_urls": URL_SEPARATOR.join(urls),
-                "chunk_index": index,
-                "page": page,  # 0 means "not a PDF page" (Chroma cannot store None)
-            }
+
+        metadatas.append({
+            "source": filename,
+            "title": title,
+            "source_urls": URL_SEPARATOR.join(urls),
+            "chunk_index": index,
+            "page": page,
+        })
+
+    # Find all PDF files
+    pdf_files = sorted(docs_dir.glob("*.pdf"))
+
+    if not pdf_files:
+        raise FileNotFoundError(
+            f"No PDF documents found in {docs_dir}"
         )
 
-    for path in sorted(docs_dir.glob("*.txt")):
-        title, urls, body = read_document(path)
-        for i, chunk in enumerate(split_text(body)):
-            add(f"{path.stem}_{i:03d}", title, chunk, path.name, urls, i, 0)
+    # Load PDF metadata
+    sources = load_pdf_sources(docs_dir)
 
-    pdf_files = sorted(docs_dir.glob("*.pdf"))
-    if pdf_files:
-        sources = load_pdf_sources(docs_dir)
-        for path in pdf_files:
-            title, urls, pages = read_pdf(path, sources)
-            for page_number, page_text in pages:
-                for i, chunk in enumerate(split_text(page_text)):
-                    chunk_id = f"{path.stem}_p{page_number:03d}_{i:02d}"
-                    add(chunk_id, title, chunk, path.name, urls, i, page_number)
+    # Process each PDF
+    for path in pdf_files:
+        title, urls, pages = read_pdf(path, sources)
+
+        # Process each page separately
+        for page_number, page_text in pages:
+            for i, chunk in enumerate(split_text(page_text)):
+                chunk_id = f"{path.stem}_p{page_number:03d}_{i:02d}"
+
+                add(
+                    chunk_id,
+                    title,
+                    chunk,
+                    path.name,
+                    urls,
+                    i,
+                    page_number
+                )
 
     return ids, texts, metadatas
-
 
 def build_index(docs_dir: Path = DOCS_DIR, chroma_dir: Path = CHROMA_DIR) -> int:
     """Create the vector database. Returns the number of chunks stored."""
